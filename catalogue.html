@@ -46,6 +46,9 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#f0f2f5;
 .price-overlay.custom-saved{background:#e8e8e8;color:#d32f2f}
 .price-overlay.adjusting{cursor:move;border:2px dashed #9c27b0!important;z-index:100}
 .price-overlay.adjusting:hover{background:#f3e5f5!important}
+.resize-handle{display:none;position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;background:#9c27b0;cursor:nwse-resize;z-index:101;border-radius:2px 0 0 0}
+.resize-handle::after{content:'';position:absolute;right:2px;bottom:2px;width:6px;height:6px;border-right:2px solid #fff;border-bottom:2px solid #fff}
+.price-overlay.adjusting .resize-handle{display:block}
 .adjust-info{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);background:#9c27b0;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;z-index:9999;display:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .adjust-info.show{display:block}
 .toast{position:fixed;bottom:30px;right:30px;background:#28a745;color:#fff;padding:14px 24px;border-radius:8px;font-weight:600;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:9999;transform:translateY(100px);opacity:0;transition:.4s}
@@ -58,14 +61,105 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#f0f2f5;
 .topbar input[type=text]{width:140px}
 }
 @media print{
-.topbar,.sidebar,.page-label,.adjust-info{display:none!important}
-.main{display:block!important}
-.content{padding:0;overflow:visible;display:block!important}
-.page-container{page-break-inside:avoid;max-width:100%;margin:0 auto}
+.topbar,.sidebar,.page-label,.adjust-info,.resize-handle{display:none!important}
+body{height:auto!important;overflow:visible!important;background:#fff}
+.main{display:block!important;overflow:visible!important;height:auto!important}
+.content{padding:0;overflow:visible!important;display:block!important;height:auto!important}
+.page-container{page-break-inside:avoid;page-break-after:always;max-width:100%;margin:0 auto}
+.page-container:last-of-type{page-break-after:auto}
 .price-overlay{border:none!important}
 .price-overlay input.show{border:none;background:transparent}
-body{background:#fff}
 }
+
+/* === HTML Catalogue Page Styles === */
+.catalogue-page{position:relative;width:100%;background:#fff;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#333;overflow:hidden;aspect-ratio:210/297;display:flex;flex-direction:column}
+.page-header{background:linear-gradient(135deg,#5bc5c2,#3ba8a5);color:#fff;padding:6px 14px;font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;min-height:36px;position:relative}
+.page-header .superbrands{width:52px;height:52px;background:radial-gradient(circle,#d4af37 0%,#c8a84e 50%,#a88930 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;color:#fff;text-align:center;font-weight:700;line-height:1.1;flex-shrink:0;position:absolute;left:10px;top:-2px;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.page-header .header-title{margin-left:60px}
+.page-header-right{font-size:12px;font-weight:600;letter-spacing:1px}
+.page-footer{background:linear-gradient(135deg,#5bc5c2,#3ba8a5);color:#fff;padding:5px 16px;font-size:12px;font-weight:700;text-align:center;letter-spacing:1px;margin-top:auto}
+.page-body{flex:1;padding:6px 10px;overflow:hidden;display:flex;flex-direction:column}
+
+/* Grid layouts */
+.product-grid{display:grid;gap:6px;flex:1}
+.grid-2col{grid-template-columns:1fr 1fr}
+.grid-3col{grid-template-columns:1fr 1fr 1fr}
+.grid-4col{grid-template-columns:1fr 1fr 1fr 1fr}
+.grid-row{display:grid;gap:6px;margin-bottom:4px}
+
+/* Product card */
+.product-card{padding:4px 6px;display:flex;flex-direction:column;background:#fff;position:relative;overflow:hidden}
+.product-card-row{display:flex;gap:4px;align-items:flex-start}
+.product-qr{width:45px;height:45px;flex-shrink:0}
+.product-qr img{width:100%;height:100%;object-fit:contain}
+.product-image{width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:2px 0}
+.product-image img{max-width:100%;max-height:160px;object-fit:contain}
+.product-image-placeholder{width:100%;min-height:80px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:10px;text-align:center;padding:8px;border:1px dashed #ddd}
+.product-name{font-weight:700;font-size:11px;line-height:1.2;margin:1px 0}
+.product-name-highlight{font-weight:700;font-size:11px;line-height:1.2;margin:1px 0;background:#5bc5c2;color:#fff;padding:2px 6px;display:inline-block}
+.product-code{font-size:8px;color:#888;margin-bottom:1px}
+.product-price{background:#e8e8e8;padding:3px 6px;font-weight:700;font-size:12px;text-align:center;margin:3px 0;color:#333}
+.product-for{color:#5bc5c2;font-style:italic;font-size:8px;margin:2px 0;font-weight:600}
+.product-features{font-size:7.5px;line-height:1.3;margin:1px 0 0 0;padding-left:12px}
+.product-features li{margin-bottom:0}
+
+/* Spec icons row */
+.specs-table{width:100%;border-collapse:collapse;margin:2px 0;font-size:7px;text-align:center}
+.specs-table td{padding:0 2px;vertical-align:bottom}
+.specs-table .spec-icon-cell{font-size:9px;color:#555;padding-bottom:0}
+.specs-table .spec-val-cell{font-size:7.5px;font-weight:600;color:#333}
+.spec-row{display:flex;gap:3px;font-size:7.5px;padding:1px 0;flex-wrap:wrap;justify-content:flex-start;border-top:1px solid #f0f0f0;margin-top:1px}
+.spec-row .si{display:inline-flex;flex-direction:column;align-items:center;min-width:28px}
+.spec-row .si .ico{font-size:9px;line-height:1;color:#666}
+.spec-row .si .val{font-size:7px;color:#333;font-weight:600}
+
+/* Page 4 specific */
+.new-clinic-hero{flex:1;display:flex;flex-direction:column;align-items:center}
+.flags-row{display:flex;gap:12px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.flag-item{text-align:center;font-size:9px;font-weight:600}
+.flag-item .flag-circle{width:50px;height:50px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;overflow:hidden}
+.flag-item .flag-circle img{width:100%;height:100%;object-fit:cover}
+.purchase-leasing{display:flex;gap:20px;align-items:center;justify-content:center;font-size:16px;font-weight:700;margin:8px 0}
+.purchase-leasing .check{color:#28a745;font-size:20px}
+.hero-image{flex:1;width:100%;display:flex;align-items:center;justify-content:center;background:#f5f5f5;overflow:hidden;margin:8px 0}
+.hero-image img{max-width:100%;max-height:100%;object-fit:contain}
+.specialised-section{display:grid;grid-template-columns:1fr 2fr;gap:12px;padding:10px;background:#f5f5f5;font-size:9px;border-top:2px solid #5bc5c2}
+.specialised-section h4{font-size:10px;color:#c00;margin-bottom:4px}
+.specialised-section ul{padding-left:14px;margin:0}
+.product-range-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
+
+/* Page 10 left-image layout */
+.left-image-layout{display:flex;gap:12px;margin-bottom:12px}
+.left-image-layout .left-col{flex:1;display:flex;flex-direction:column;align-items:center}
+.left-image-layout .right-col{flex:1}
+.left-image-layout .product-image{aspect-ratio:auto;height:auto;flex:1}
+
+/* Page 20 diaper layout */
+.diaper-row{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-bottom:8px;align-items:start}
+.diaper-row .product-image{aspect-ratio:auto}
+.size-table{width:100%;font-size:9px;border-collapse:collapse;margin-top:4px}
+.size-table th{background:#5bc5c2;color:#fff;padding:2px 4px;text-align:left}
+.size-table td{border:1px solid #ddd;padding:2px 4px}
+
+/* Page 21 spare parts */
+.spare-card{border:1px solid #e8e8e8;padding:4px;text-align:center;display:flex;flex-direction:column}
+.spare-card .product-image{aspect-ratio:1;max-height:80px}
+.spare-card .product-name{font-size:9px}
+.spare-card .product-code{font-size:7px}
+.spare-card .product-price{font-size:10px;padding:2px 4px}
+
+/* Section title */
+.section-title{font-size:18px;font-weight:700;text-align:center;margin:8px 0;letter-spacing:1px}
+.sub-brand{text-align:center;margin:6px 0;font-style:italic;font-size:13px;color:#666}
+.new-badge{background:#e87722;color:#fff;padding:2px 8px;font-weight:700;font-size:11px;transform:rotate(-15deg);display:inline-block;position:absolute;right:5px;top:5px}
+
+/* Editable price in HTML pages */
+.html-price-overlay{background:#e8e8e8;padding:4px 8px;font-weight:700;font-size:13px;text-align:center;margin:4px 0;color:#333;position:relative;display:flex;align-items:center;justify-content:center}
+.html-price-overlay .po-text{pointer-events:none}
+.html-price-overlay input{display:none;width:100%;height:100%;border:2px solid #e87722;background:#fffde7;font-weight:700;font-size:inherit;color:#e87722;text-align:center;padding:0 4px;box-sizing:border-box}
+.html-price-overlay input.show{display:block}
+.html-price-overlay .po-text.hide{display:none}
+.html-price-overlay.custom-saved{color:#d32f2f}
 </style>
 </head>
 <body>
@@ -142,394 +236,1090 @@ body{background:#fff}
 <div class="content" id="content"></div>
 </div>
 <div class="toast" id="toast"></div>
-<div class="adjust-info" id="adjustInfo">Drag overlays to adjust positions. Click "Adjust Positions" again to save & exit.</div>
+<div class="adjust-info" id="adjustInfo">Drag to move, drag ◼ corner handle to resize. Click "Save Positions" when done.</div>
 <script>
 const products=[
-{n:"Standard Wheelchair",c:"Rehabilitation",code:"760851507362",p:"RM299.00",pg:5,cc:"#5bc5c2",pos:[5,28.5,19,2.2]},
-{n:"Lightweight Steel Flip Up Armrest (PVC)",c:"Rehabilitation",code:"602772349174",p:"RM399.90",pg:5,cc:"#5bc5c2",pos:[52,27,19,2.2]},
-{n:"Aluminium Flip Back Arm Rest",c:"Rehabilitation",code:"721352613457",p:"RM499.00",pg:5,cc:"#5bc5c2",pos:[5,56.5,19,2.2]},
-{n:"Alum Lightweight Manual Wheelchair Flip Up",c:"Rehabilitation",code:"753275121955",p:"RM489.00",pg:5,cc:"#5bc5c2",pos:[52,57,19,2.2]},
-{n:"Aluminium Pushchair",c:"Rehabilitation",code:"753275121962",p:"RM499.00",pg:5,cc:"#5bc5c2",pos:[52,73.5,19,2.2]},
-{n:"Alum. Flip Up Arm Rest (PVC)",c:"Rehabilitation",code:"606582183683",p:"RM499.00",pg:6,cc:"#5bc5c2",pos:[5,27,19,2.2]},
-{n:"Alum. Flip Up Arm Rest Nylon",c:"Rehabilitation",code:"606582183652",p:"RM499.00",pg:6,cc:"#5bc5c2",pos:[52,27,19,2.2]},
-{n:"Travel Wheelchair Aluminium with Carrier Bag",c:"Rehabilitation",code:"753275121931",p:"RM399.00",pg:6,cc:"#5bc5c2",pos:[5,71,19,2.2]},
-{n:"Steel Commode Wheelchair",c:"Rehabilitation",code:"753275121979",p:"RM479.00",pg:6,cc:"#5bc5c2",pos:[52,70.5,19,2.2]},
-{n:"Reclining Wheelchair",c:"Rehabilitation",code:"753275121941",p:"RM659.00",pg:7,cc:"#5bc5c2",pos:[5,27.5,19,2.2]},
-{n:"Reclining Wheelchair (with bucket)",c:"Rehabilitation",code:"753275122389",p:"RM699.00",pg:7,cc:"#5bc5c2",pos:[52,26.5,19,2.2]},
-{n:"Heavy Duty Wheelchair",c:"Rehabilitation",code:"753275120934",p:"RM729.00",pg:7,cc:"#5bc5c2",pos:[5,70,19,2.2]},
-{n:"Heavy Duty Wheelchair (standard type)",c:"Rehabilitation",code:"602772349181",p:"RM589.00",pg:7,cc:"#5bc5c2",pos:[52,69.5,19,2.2]},
-{n:"EVIN Auto Wheelchair Travel Steel",c:"Rehabilitation",code:"602772350521",p:"RM2,699",pg:8,cc:"#5bc5c2",pos:[3,24,16,1.8]},
-{n:"EVIN Auto Wheelchair Travel Alum/Deluxe",c:"Rehabilitation",code:"602772350538",p:"RM2,699",pg:8,cc:"#5bc5c2",pos:[27,24,18,1.8]},
-{n:"Evin Auto Wheelchair",c:"Rehabilitation",code:"753275122280",p:"RM2,999.00",pg:8,cc:"#5bc5c2",pos:[56,24,20,1.8]},
-{n:"Electric Wheelchair Standard",c:"Rehabilitation",code:"606582190438",p:"RM1,699",pg:8,cc:"#5bc5c2",pos:[3,73,16,1.8]},
-{n:"Electric Wheelchair Executive",c:"Rehabilitation",code:"606582190445",p:"RM1,999.00",pg:8,cc:"#5bc5c2",pos:[27,73,20,1.8]},
-{n:"Electric Wheelchair Premium Heavy Duty",c:"Rehabilitation",code:"606582190452",p:"RM2,799.00",pg:8,cc:"#5bc5c2",pos:[56,72,21,1.8]},
-{n:"Hospital Bed 2 Function",c:"Rehabilitation",code:"",p:"RM1,399",pg:9,cc:"#5bc5c2",pos:[3,33,16,1.6]},
-{n:"Hospital Bed 3 Function Manual",c:"Rehabilitation",code:"",p:"RM1,999",pg:9,cc:"#5bc5c2",pos:[27,33,16,1.6]},
-{n:"3 Crank 5 Functions Hospital Manual Bed",c:"Rehabilitation",code:"",p:"RM1,699",pg:9,cc:"#5bc5c2",pos:[56,33,16,1.6]},
-{n:"Hospital Bed 3 Function Auto",c:"Rehabilitation",code:"",p:"RM2,499",pg:9,cc:"#5bc5c2",pos:[3,91,16,1.6]},
-{n:"Hospital Bed 6 Function Auto",c:"Rehabilitation",code:"",p:"RM4,490",pg:9,cc:"#5bc5c2",pos:[27,91,16,1.6]},
-{n:"Mattress Canvas 8cm",c:"Rehabilitation",code:"",p:"RM199.00",pg:9,cc:"#5bc5c2",pos:[60,78,16,1.4]},
-{n:"Mattress PVC 10cm",c:"Rehabilitation",code:"",p:"RM400.00",pg:9,cc:"#5bc5c2",pos:[60,83,16,1.4]},
-{n:"Mattress PVC 20cm",c:"Rehabilitation",code:"",p:"RM650.00",pg:9,cc:"#5bc5c2",pos:[60,88,16,1.4]},
-{n:"Hospital Bed 2 Function Auto",c:"Rehabilitation",code:"",p:"RM1,399",pg:10,cc:"#5bc5c2",pos:[50,24.5,22,2]},
-{n:"Hospital Bed Manual 5-Function with Wheelchair",c:"Rehabilitation",code:"",p:"RM3,500",pg:10,cc:"#5bc5c2",pos:[50,50,22,2]},
-{n:"Overbed Table (manual knob)",c:"Rehabilitation",code:"",p:"RM239",pg:10,cc:"#5bc5c2",pos:[50,75,22,2]},
-{n:"Premium Hydraulic Overbed Table",c:"Rehabilitation",code:"",p:"RM399",pg:10,cc:"#5bc5c2",pos:[50,96.5,22,2]},
-{n:"ICU Electric Hospital Bed",c:"Rehabilitation",code:"",p:"RM19,999",pg:11,cc:"#5bc5c2",pos:[1,32,22,1.5]},
-{n:"Home Care Electric Rotating Bed",c:"Rehabilitation",code:"",p:"RM7,899",pg:11,cc:"#5bc5c2",pos:[23,32,17,1.5]},
-{n:"Home Care Electric 3 Functions Bed",c:"Rehabilitation",code:"",p:"RM2,999",pg:11,cc:"#5bc5c2",pos:[47,32,17,1.5]},
-{n:"Children 3 Functions Manual Bed",c:"Rehabilitation",code:"",p:"RM1,899",pg:11,cc:"#5bc5c2",pos:[71,32,17,1.5]},
-{n:"Baby Cot with Weighing Function",c:"Rehabilitation",code:"",p:"RM1,999",pg:11,cc:"#5bc5c2",pos:[1,59,15,1.5]},
-{n:"Head Lift Examination Table",c:"Rehabilitation",code:"",p:"RM689",pg:11,cc:"#5bc5c2",pos:[23,59,15,1.5]},
-{n:"Foldable Examination Table",c:"Rehabilitation",code:"",p:"RM539",pg:11,cc:"#5bc5c2",pos:[47,59,14,1.5]},
-{n:"Gynecological Examination Table",c:"Rehabilitation",code:"",p:"RM999",pg:11,cc:"#5bc5c2",pos:[71,59,15,1.5]},
-{n:"Transfer Stretcher with wheels",c:"Rehabilitation",code:"",p:"RM375",pg:11,cc:"#5bc5c2",pos:[1,90,14,1.5]},
-{n:"2-in-1 Stretcher with wheels",c:"Rehabilitation",code:"",p:"RM2,299",pg:11,cc:"#5bc5c2",pos:[23,90,17,1.5]},
-{n:"Advance Stretcher",c:"Rehabilitation",code:"",p:"RM2,699",pg:11,cc:"#5bc5c2",pos:[47,90,17,1.5]},
-{n:"Hydraulic Stretcher",c:"Rehabilitation",code:"",p:"RM12,999",pg:11,cc:"#5bc5c2",pos:[71,90,18,1.5]},
-{n:"3-drawer Bedside Cabinet",c:"Rehabilitation",code:"",p:"RM169",pg:12,cc:"#5bc5c2",pos:[2,38,16,1.6]},
-{n:"2-drawer Bedside Cabinet",c:"Rehabilitation",code:"",p:"RM169",pg:12,cc:"#5bc5c2",pos:[24,38,16,1.6]},
-{n:"Bath Bed (manual/electric)",c:"Rehabilitation",code:"",p:"RM6,259",pg:12,cc:"#5bc5c2",pos:[44,36.5,25,3]},
-{n:"Emergency Trolley",c:"Rehabilitation",code:"",p:"RM1,399",pg:12,cc:"#5bc5c2",pos:[70,38,18,1.6]},
-{n:"Stainless Steel Trolley",c:"Rehabilitation",code:"",p:"RM389",pg:12,cc:"#5bc5c2",pos:[24,73,16,1.6]},
-{n:"3-Seater Waiting Chair",c:"Rehabilitation",code:"",p:"RM380",pg:12,cc:"#5bc5c2",pos:[46,73,16,1.6]},
-{n:"Spray Screen",c:"Rehabilitation",code:"",p:"RM239",pg:12,cc:"#5bc5c2",pos:[70,73,16,1.6]},
-{n:"Operating Stool",c:"Rehabilitation",code:"",p:"RM199",pg:12,cc:"#5bc5c2",pos:[18,92,18,1.6]},
-{n:"Stainless Steel Dustbin",c:"Rehabilitation",code:"",p:"RM25",pg:13,cc:"#5bc5c2",pos:[2,37,16,1.6]},
-{n:"Defecate Disk",c:"Rehabilitation",code:"",p:"RM96",pg:13,cc:"#5bc5c2",pos:[24,37,16,1.6]},
-{n:"Treatment Disk",c:"Rehabilitation",code:"",p:"RM24",pg:13,cc:"#5bc5c2",pos:[46,37,16,1.6]},
-{n:"Disinfection Pot",c:"Rehabilitation",code:"",p:"RM89",pg:13,cc:"#5bc5c2",pos:[70,37,16,1.6]},
-{n:"2-in-1 Visitor Chair Bed",c:"Rehabilitation",code:"",p:"RM459",pg:13,cc:"#5bc5c2",pos:[2,72,16,1.6]},
-{n:"Blood Donation Chair",c:"Rehabilitation",code:"",p:"RM399",pg:13,cc:"#5bc5c2",pos:[24,72,16,1.6]},
-{n:"Hoist (Manual)",c:"Rehabilitation",code:"",p:"RM2,580",pg:13,cc:"#5bc5c2",pos:[46,72,28,1.6]},
-{n:"Hoist (Electric)",c:"Rehabilitation",code:"",p:"RM3,459",pg:13,cc:"#5bc5c2",pos:[46,72,28,1.6]},
-{n:"Hydraulic Transfer Chair",c:"Rehabilitation",code:"",p:"RM2,389",pg:13,cc:"#5bc5c2",pos:[70,72,18,1.6]},
-{n:"Dialysis Chair (manual)",c:"Rehabilitation",code:"",p:"RM3,999",pg:13,cc:"#5bc5c2",pos:[18,93,29,1.6]},
-{n:"Dialysis Chair (electric)",c:"Rehabilitation",code:"",p:"RM4,699",pg:13,cc:"#5bc5c2",pos:[18,93,29,1.6]},
-{n:"Alum. Walker Straight No Wheel",c:"Rehabilitation",code:"753275122266",p:"RM95.00",pg:14,cc:"#5bc5c2",pos:[2,17,19,1.8]},
-{n:"Alum. Walker Straight with Wheels",c:"Rehabilitation",code:"721352613600",p:"RM109.00",pg:14,cc:"#5bc5c2",pos:[26,17,19,1.8]},
-{n:"Alum. Walker Curve No Wheel",c:"Rehabilitation",code:"753275122273",p:"RM99.00",pg:14,cc:"#5bc5c2",pos:[55,17,19,1.8]},
-{n:"Economy Walker Straight No Wheel",c:"Rehabilitation",code:"606582186394",p:"RM85.00",pg:14,cc:"#5bc5c2",pos:[2,44,19,1.8]},
-{n:"Economy Walker with Wheels",c:"Rehabilitation",code:"606582186400",p:"RM95.00",pg:14,cc:"#5bc5c2",pos:[26,44,19,1.8]},
-{n:"Evin 6-in-1 Walker Commode Shower Chair",c:"Rehabilitation",code:"753275122570",p:"RM199.00",pg:14,cc:"#5bc5c2",pos:[2,73.5,19,1.8]},
-{n:"Evin Walker with Wheel & Seat Alum",c:"Rehabilitation",code:"606582183560",p:"RM199.00",pg:14,cc:"#5bc5c2",pos:[26,73.5,19,1.8]},
-{n:"Alum Walker With Seat + Basket (Rollator)",c:"Rehabilitation",code:"606582183577",p:"RM299.00",pg:14,cc:"#5bc5c2",pos:[55,73.5,19,1.8]},
-{n:"Commode Chromed Steel No Wheel",c:"Rehabilitation",code:"743407105335",p:"RM168.00",pg:15,cc:"#5bc5c2",pos:[2,27,21,2]},
-{n:"Commode Chromed Steel With Wheel",c:"Rehabilitation",code:"743407105366",p:"RM198.00",pg:15,cc:"#5bc5c2",pos:[30,27,21,2]},
-{n:"Commode Chromed Steel With Wheel (economy)",c:"Rehabilitation",code:"721352613617",p:"RM99.00",pg:15,cc:"#5bc5c2",pos:[62,27,18,2]},
-{n:"Basic Commode Chair (No Bucket)",c:"Rehabilitation",code:"721352613624",p:"RM59.00",pg:15,cc:"#5bc5c2",pos:[7,65,21,2]},
-{n:"Basic Commode with Bucket",c:"Rehabilitation",code:"753275121948",p:"RM69.00",pg:15,cc:"#5bc5c2",pos:[30,65,19,2]},
-{n:"2-in-1 Commode Shower Chair No Wheels",c:"Rehabilitation",code:"606582186417",p:"RM249.00",pg:16,cc:"#5bc5c2",pos:[2,38,19,2]},
-{n:"Aluminium Commode with Wheel",c:"Rehabilitation",code:"721352613563",p:"RM298.00",pg:16,cc:"#5bc5c2",pos:[26,38,19,2]},
-{n:"3-in-1 Commode Shower Chair with Wheels",c:"Rehabilitation",code:"606582186424",p:"RM499.00",pg:16,cc:"#5bc5c2",pos:[55,38,19,2]},
-{n:"Aluminium Commode with Wheel Backrest Padded",c:"Rehabilitation",code:"721352613594",p:"RM399.00",pg:16,cc:"#5bc5c2",pos:[18,67,19,2]},
-{n:"Alum. Tripod Cane Wide Seat",c:"Rehabilitation",code:"602772349198",p:"RM59.00",pg:17,cc:"#5bc5c2",pos:[2,18,19,1.8]},
-{n:"Alum. Tripod Cane With Seat",c:"Rehabilitation",code:"753275121073",p:"RM49.00",pg:17,cc:"#5bc5c2",pos:[26,18,19,1.8]},
-{n:"Alum. Quad Cane Wide Base",c:"Rehabilitation",code:"753275120927",p:"RM39.00",pg:17,cc:"#5bc5c2",pos:[55,18,19,1.8]},
-{n:"Alum. Quad Cane Narrow Base",c:"Rehabilitation",code:"753275122297",p:"RM39.00",pg:17,cc:"#5bc5c2",pos:[2,44,19,1.8]},
-{n:"Walking Stick Foldable",c:"Rehabilitation",code:"760851507423",p:"RM26.00",pg:17,cc:"#5bc5c2",pos:[26,44,19,1.8]},
-{n:"Walking Stick Non Foldable",c:"Rehabilitation",code:"760851507430",p:"RM25.00",pg:17,cc:"#5bc5c2",pos:[55,44,19,1.8]},
-{n:"Aluminium Quad Cane High Base",c:"Rehabilitation",code:"753275122112",p:"RM44.90",pg:17,cc:"#5bc5c2",pos:[2,77,19,1.8]},
-{n:"Walking Stick Non Foldable Flexible Base",c:"Rehabilitation",code:"721352613532",p:"RM44.90",pg:17,cc:"#5bc5c2",pos:[26,77,19,1.8]},
-{n:"Walking Stick Non Foldable Small Quad Base",c:"Rehabilitation",code:"721352613549",p:"RM39.90",pg:17,cc:"#5bc5c2",pos:[55,77,19,1.8]},
-{n:"Kerusi Solat",c:"Rehabilitation",code:"753275122136",p:"RM49.00",pg:18,cc:"#5bc5c2",pos:[3,38,19,2]},
-{n:"Umbrella with Anti-Slip Tip",c:"Rehabilitation",code:"606582190544",p:"RM39.00",pg:18,cc:"#5bc5c2",pos:[27,38,19,2]},
-{n:"Umbrella with Adjustable Height",c:"Rehabilitation",code:"606582190551",p:"RM49.00",pg:18,cc:"#5bc5c2",pos:[56,38,19,2]},
-{n:"Aluminium Shoulder Crutch Pair",c:"Rehabilitation",code:"743407105342",p:"RM65.00",pg:18,cc:"#5bc5c2",pos:[7,76,21,2]},
-{n:"Elbow Crutch Pair",c:"Rehabilitation",code:"753275120743",p:"RM79.00",pg:18,cc:"#5bc5c2",pos:[48,76,21,2]},
-{n:"Ripple Mattress Bubble",c:"Rehabilitation",code:"721352612344",p:"RM199.00",pg:19,cc:"#5bc5c2",pos:[3,27,19,2]},
-{n:"Tubular Ripple Mattress",c:"Rehabilitation",code:"721352612351",p:"RM249.00",pg:19,cc:"#5bc5c2",pos:[26,27,20,2]},
-{n:"Bedpan with Cover",c:"Rehabilitation",code:"753275121566",p:"RM25.00",pg:19,cc:"#5bc5c2",pos:[55,27,19,2]},
-{n:"Bedpan without Cover",c:"Rehabilitation",code:"753275121559",p:"RM18.00",pg:19,cc:"#5bc5c2",pos:[3,72,19,2]},
-{n:"Urinal Unisex 1000ml",c:"Rehabilitation",code:"753275121580",p:"RM9.90",pg:19,cc:"#5bc5c2",pos:[26,72,17,2]},
-{n:"Sitz Bath with Bag",c:"Rehabilitation",code:"753275121573",p:"RM28.00",pg:19,cc:"#5bc5c2",pos:[55,72,19,2]},
-{n:"Topseal Underpad",c:"Rehabilitation",code:"",p:"RM11.80",pg:20,cc:"#5bc5c2",pos:[3,24,17,1.8]},
-{n:"Topseal Adult Pants (M/L/XL)",c:"Rehabilitation",code:"",p:"RM17.90-19.90",pg:20,cc:"#5bc5c2",pos:[3,56,25,3.5]},
-{n:"Topseal Adult Diapers (M/L/XL)",c:"Rehabilitation",code:"",p:"RM16.90-18.90",pg:20,cc:"#5bc5c2",pos:[3,88,25,3.5]},
-{n:"Wound Dressing Brev 6X7CM (100pcs)",c:"Wound Dressing",code:"753275121436",p:"RM80.00",pg:22,cc:"#1b3a5c",pos:[2,21,17,1.8]},
-{n:"Wound Dressing Brev 10X10CM (50pcs)",c:"Wound Dressing",code:"753275121443",p:"RM82.50",pg:22,cc:"#1b3a5c",pos:[26,21,17,1.8]},
-{n:"Wound Dressing Post-Op 6X7CM (50pcs)",c:"Wound Dressing",code:"0032733519023",p:"RM45.00",pg:22,cc:"#1b3a5c",pos:[55,21,17,1.8]},
-{n:"Wound Dressing Post-Op 7X10CM (50pcs)",c:"Wound Dressing",code:"709081720264",p:"RM56.00",pg:22,cc:"#1b3a5c",pos:[2,58,17,1.8]},
-{n:"Wound Dressing Post-Op 10X10CM (25pcs)",c:"Wound Dressing",code:"0032733519016",p:"RM42.00",pg:22,cc:"#1b3a5c",pos:[26,58,17,1.8]},
-{n:"Wound Dressing Post-Op 9X15M (25pcs)",c:"Wound Dressing",code:"709081720288",p:"RM48.00",pg:22,cc:"#1b3a5c",pos:[55,58,17,1.8]},
-{n:"Wound Dressing Post-Op 10X20CM (25pcs)",c:"Wound Dressing",code:"0032733519030",p:"RM84.00",pg:23,cc:"#1b3a5c",pos:[2,21,17,1.8]},
-{n:"Wound Dressing Post-Op 10X25CM (25pcs)",c:"Wound Dressing",code:"709081720301",p:"RM84.00",pg:23,cc:"#1b3a5c",pos:[26,21,17,1.8]},
-{n:"Nonwoven Dressing Hypoa 6X7CM (50pcs)",c:"Wound Dressing",code:"709081720103",p:"RM40.00",pg:23,cc:"#1b3a5c",pos:[55,21,17,1.8]},
-{n:"Nonwoven Dressing Hypoa 10X10CM (25pcs)",c:"Wound Dressing",code:"709081720127",p:"RM40.00",pg:23,cc:"#1b3a5c",pos:[2,60,17,1.8]},
-{n:"Paraffin Gauze Dressing 10cmx10cm",c:"Wound Dressing",code:"602772350408",p:"RM25.00",pg:23,cc:"#1b3a5c",pos:[26,60,17,1.8]},
-{n:"Sterile Gamgee Dressing Pad 10x20cm",c:"Wound Dressing",code:"602772350484",p:"RM44.00",pg:23,cc:"#1b3a5c",pos:[55,60,18,1.8]},
-{n:"Sterile Gamgee Dressing Pad 20x20cm",c:"Wound Dressing",code:"602772350507",p:"RM52.00",pg:23,cc:"#1b3a5c",pos:[55,60,18,1.8]},
-{n:"Non Sterile Plain Gauze Swab 8Ply",c:"Disposable",code:"",p:"RM3.60/6.30/7.90",pg:24,cc:"#1b3a5c",pos:[2,24,27,1.8]},
-{n:"Sterile Plain Gauze Swab",c:"Disposable",code:"",p:"RM16/22.20/24",pg:24,cc:"#1b3a5c",pos:[55,24,27,1.8]},
-{n:"Non Sterile Non Woven Swab 4Ply",c:"Disposable",code:"",p:"RM4.70/5.40/6.70",pg:24,cc:"#1b3a5c",pos:[2,46,27,1.8]},
-{n:"Sterile Non Woven Swab 4Ply",c:"Disposable",code:"",p:"RM12/16/24",pg:24,cc:"#1b3a5c",pos:[55,46,27,1.8]},
-{n:"Non Woven Film Roll",c:"Disposable",code:"",p:"RM28.00",pg:24,cc:"#1b3a5c",pos:[2,67,16,1.8]},
-{n:"Transparent Film Roll",c:"Disposable",code:"",p:"RM32.00",pg:24,cc:"#1b3a5c",pos:[26,67,16,1.8]},
-{n:"Absorbent Gauze Roll 4Ply",c:"Disposable",code:"",p:"RM60.00",pg:24,cc:"#1b3a5c",pos:[2,82,17,1.8]},
-{n:"Gamgee Roll",c:"Disposable",code:"",p:"RM30.00",pg:24,cc:"#1b3a5c",pos:[55,82,17,1.8]},
-{n:"Self Adhesive Bandage",c:"Disposable",code:"",p:"RM3.50/5/6.50",pg:24,cc:"#1b3a5c",pos:[2,96,25,1.8]},
-{n:"Elastic Crepe Bandage",c:"Disposable",code:"",p:"RM14/18/24",pg:24,cc:"#1b3a5c",pos:[55,96,23,1.8]},
-{n:"Nonwoven Surgical Paper Tape 5m",c:"Wound Dressing",code:"",p:"RM19.00",pg:25,cc:"#1b3a5c",pos:[2,18,17,1.8]},
-{n:"Nonwoven Cloth Surgi-Pore Tape 9.1M",c:"Wound Dressing",code:"",p:"RM24.00",pg:25,cc:"#1b3a5c",pos:[26,18,17,1.8]},
-{n:"Sport Tape",c:"Wound Dressing",code:"606582184338",p:"RM10.90",pg:25,cc:"#1b3a5c",pos:[55,18,17,1.8]},
-{n:"Kinesiology Tape",c:"Wound Dressing",code:"606582184321",p:"RM10.90",pg:25,cc:"#1b3a5c",pos:[2,55,17,1.8]},
-{n:"Foley Catheter Latex",c:"Disposable",code:"",p:"RM3.20",pg:25,cc:"#1b3a5c",pos:[26,55,17,1.8]},
-{n:"Stomach Tube PVC",c:"Disposable",code:"",p:"RM2.50",pg:25,cc:"#1b3a5c",pos:[55,55,17,1.8]},
-{n:"Urine Bag 2L T Valve 90CM",c:"Disposable",code:"602772348214",p:"RM2.50",pg:26,cc:"#1b3a5c",pos:[2,13,16,1.5]},
-{n:"Sodium Chloride 0.9% 500ML",c:"Disposable",code:"606582190322",p:"RM6.00",pg:26,cc:"#1b3a5c",pos:[46,13,20,1.5]},
-{n:"Sodium Chloride 0.9% 1000ML",c:"Disposable",code:"606582190339",p:"RM9.00",pg:26,cc:"#1b3a5c",pos:[46,13,20,1.5]},
-{n:"Insulin Pen Needle",c:"Disposable",code:"",p:"RM31.90",pg:26,cc:"#1b3a5c",pos:[72,13,16,1.5]},
-{n:"Disposable Syringe Luer Lock",c:"Disposable",code:"",p:"RM60-100",pg:26,cc:"#1b3a5c",pos:[24,43,17,1.5]},
-{n:"First Aid Kit Pouch",c:"Disposable",code:"606582190827",p:"RM24.90",pg:26,cc:"#1b3a5c",pos:[2,70,16,1.5]},
-{n:"First Aid Kit Box",c:"Disposable",code:"606582190834",p:"RM18.90",pg:26,cc:"#1b3a5c",pos:[24,70,16,1.5]},
-{n:"First Aid Kit Bag",c:"Disposable",code:"606582190841",p:"RM26.90",pg:26,cc:"#1b3a5c",pos:[48,70,16,1.5]},
-{n:"Wooden Tongue Depressor",c:"Disposable",code:"606582189050",p:"RM6.50",pg:26,cc:"#1b3a5c",pos:[72,70,14,1.5]},
-{n:"Transparent Waterproof Plaster",c:"Wound Dressing",code:"721352613143",p:"RM2.50",pg:27,cc:"#1b3a5c",pos:[2,17,17,1.8]},
-{n:"Cartoon Waterproof Plaster",c:"Wound Dressing",code:"721352613167",p:"RM2.50",pg:27,cc:"#1b3a5c",pos:[26,17,17,1.8]},
-{n:"Hydrocolloid Wound Dressing (Border)",c:"Wound Dressing",code:"606582183744",p:"RM89.00/box",pg:27,cc:"#1b3a5c",pos:[2,47,21,1.8]},
-{n:"Hydrocolloid Wound Dressing (Ultra Thin)",c:"Wound Dressing",code:"606582183720",p:"RM65.00/box",pg:27,cc:"#1b3a5c",pos:[26,47,24,1.8]},
-{n:"Destavell Desloratadine 5gm",c:"Wound Dressing",code:"8993430177362",p:"RM19.90",pg:27,cc:"#1b3a5c",pos:[2,78,17,1.8]},
-{n:"Ecotest 6-in-1 Meter",c:"Electronic",code:"6952804830083",p:"RM134.90",pg:28,cc:"#e87722",pos:[2,16,17,1.6]},
-{n:"Blood Glucose GDH Test Strips 25pcs",c:"Electronic",code:"6952804829957",p:"RM30.00",pg:28,cc:"#e87722",pos:[24,16,17,1.6]},
-{n:"Uric Acid Test Strips 25pcs",c:"Electronic",code:"6952804829971",p:"RM35.00",pg:28,cc:"#e87722",pos:[48,16,17,1.6]},
-{n:"Triglyceride Test Strips 10pcs",c:"Electronic",code:"6952804830076",p:"RM120.00",pg:28,cc:"#e87722",pos:[72,16,17,1.6]},
-{n:"Blood B-Ketone Test Strips 10pcs",c:"Electronic",code:"6952804830038",p:"RM27.00",pg:28,cc:"#e87722",pos:[2,44,15,1.6]},
-{n:"Total Cholesterol Test Strips 10pcs",c:"Electronic",code:"6952804830069",p:"RM120.00",pg:28,cc:"#e87722",pos:[24,44,17,1.6]},
-{n:"Hemoglobin Test Strips 10pcs",c:"Electronic",code:"6952804830052",p:"RM30.00",pg:28,cc:"#e87722",pos:[48,44,17,1.6]},
-{n:"Ecotest 3-in-1 Meter",c:"Electronic",code:"6952804818746",p:"RM99.90",pg:28,cc:"#e87722",pos:[72,44,17,1.6]},
-{n:"Blood Lancet Universal 30G 100pcs",c:"Electronic",code:"602772349150",p:"RM10.00",pg:28,cc:"#e87722",pos:[2,71,15,1.6]},
-{n:"Alcohol Swab 6CM X 3CM",c:"Electronic",code:"721352613303",p:"RM4.90",pg:28,cc:"#e87722",pos:[24,71,15,1.6]},
-{n:"AirSense 10 Series",c:"Electronic",code:"",p:"RM6,500.00",pg:29,cc:"#e87722",pos:[2,20,20,1.8]},
-{n:"AirStart 10",c:"Electronic",code:"",p:"RM5,800.00",pg:29,cc:"#e87722",pos:[26,20,20,1.8]},
-{n:"AirMini",c:"Electronic",code:"",p:"RM5,500.00",pg:29,cc:"#e87722",pos:[55,20,19,1.8]},
-{n:"Analogue Hearing Aids (KV-601)",c:"Electronic",code:"606582185670",p:"RM94.90",pg:29,cc:"#e87722",pos:[2,58,15,1.8]},
-{n:"Digital Hearing Aids (KV-301A)",c:"Electronic",code:"606582185687",p:"RM235.90",pg:29,cc:"#e87722",pos:[26,58,15,1.8]},
-{n:"Spirometer 3-Ball / 1 Ball",c:"Electronic",code:"",p:"RM19.90",pg:29,cc:"#e87722",pos:[55,58,17,1.8]},
-{n:"Oxygen Concentrator 5L",c:"Electronic",code:"602772348535",p:"RM2,500.00",pg:30,cc:"#e87722",pos:[2,22,21,1.8]},
-{n:"Portable Oxygen Concentrator",c:"Electronic",code:"606582186851",p:"RM4,600",pg:30,cc:"#e87722",pos:[2,66,19,1.8]},
-{n:"Oxygen Concentrator 10LPM",c:"Electronic",code:"606582189654",p:"RM4,450",pg:30,cc:"#e87722",pos:[30,66,19,1.8]},
-{n:"Nasal Cannula",c:"Electronic",code:"606582183869",p:"RM2.90",pg:30,cc:"#e87722",pos:[30,29,15,1.5]},
-{n:"Humidifier Bottle",c:"Electronic",code:"",p:"RM18.90",pg:30,cc:"#e87722",pos:[55,10,18,1.5]},
-{n:"Filter Cartridge",c:"Electronic",code:"",p:"RM29.90",pg:30,cc:"#e87722",pos:[30,14,15,1.5]},
-{n:"Accusure Electronic Scale",c:"Electronic",code:"",p:"RM68.00",pg:31,cc:"#e87722",pos:[2,15,17,1.6]},
-{n:"12-in-1 Body Fat Scale",c:"Electronic",code:"",p:"RM99.00",pg:31,cc:"#e87722",pos:[24,15,17,1.6]},
-{n:"Dual Mode Infrared Thermometer",c:"Electronic",code:"",p:"RM99.00",pg:31,cc:"#e87722",pos:[48,15,17,1.6]},
-{n:"Digital Thermometer",c:"Electronic",code:"",p:"RM19.90",pg:31,cc:"#e87722",pos:[72,15,15,1.6]},
-{n:"Fingertip Pulse Oximeter",c:"Electronic",code:"",p:"RM79.00",pg:31,cc:"#e87722",pos:[2,43,17,1.6]},
-{n:"Evin Compressor Nebuliser",c:"Electronic",code:"602772348221",p:"RM149.90",pg:31,cc:"#e87722",pos:[24,43,19,1.6]},
-{n:"Mesh Nebuliser",c:"Electronic",code:"606582188886",p:"RM99.00",pg:31,cc:"#e87722",pos:[48,43,17,1.6]},
-{n:"Air-Chamber Air-View",c:"Electronic",code:"",p:"RM29.90",pg:31,cc:"#e87722",pos:[72,43,17,1.6]},
-{n:"Blood Pressure Monitor",c:"Electronic",code:"753275121542",p:"RM129.00",pg:31,cc:"#e87722",pos:[72,76,19,1.6]},
-{n:"Hypromellose Ophthalmic Solution 0.3% 10ML",c:"Eyes Care",code:"",p:"RM6.90",pg:32,cc:"#c5a028",pos:[2,19,16,1.6]},
-{n:"Sodium Hyaluronate Eyes Drops 0.2% 10ML",c:"Eyes Care",code:"",p:"RM16.90",pg:32,cc:"#c5a028",pos:[26,19,17,1.6]},
-{n:"Blueberry & HA Eye Drops (15 Vials)",c:"Eyes Care",code:"606582190865",p:"RM54.90",pg:32,cc:"#c5a028",pos:[50,19,17,1.6]},
-{n:"Clear Sight Eye Wash 100ML",c:"Eyes Care",code:"602772348641",p:"RM24.90",pg:32,cc:"#c5a028",pos:[73,19,17,1.6]},
-{n:"Lubricating and Rewetting Drop 15ML",c:"Eyes Care",code:"606582188831",p:"RM16.90",pg:32,cc:"#c5a028",pos:[2,56,17,1.6]},
-{n:"Pink Multipurpose Hydrating Solution 100ML",c:"Eyes Care",code:"4719960126465",p:"RM13.90",pg:32,cc:"#c5a028",pos:[26,56,17,1.6]},
-{n:"Evin Aloe Vera Gel HA Eye Drop 10ML",c:"Eyes Care",code:"606582190858",p:"RM42.90",pg:32,cc:"#c5a028",pos:[73,56,17,1.6]},
-{n:"Isolation Gown PP (10pcs)",c:"DialyGuard",code:"606582190872",p:"RM23.90",pg:33,cc:"#1b3a5c",pos:[2,26,21,1.8]},
-{n:"Isolation Gown CPE (100pcs)",c:"DialyGuard",code:"606582190889",p:"RM239.00",pg:33,cc:"#1b3a5c",pos:[26,26,23,1.8]},
-{n:"Surgical Gown",c:"DialyGuard",code:"606582190896",p:"RM19.90/set",pg:33,cc:"#1b3a5c",pos:[55,26,21,1.8]},
-{n:"Disposable A.V Fistula Needle",c:"DialyGuard",code:"",p:"RM2.50",pg:33,cc:"#1b3a5c",pos:[2,60,17,1.8]},
-{n:"Disposable High Flux Haemodialyser",c:"DialyGuard",code:"",p:"RM49.90",pg:33,cc:"#1b3a5c",pos:[26,60,17,1.8]},
-{n:"Disposable Blood Lines",c:"DialyGuard",code:"6938634488977",p:"RM16.90",pg:33,cc:"#1b3a5c",pos:[55,60,18,1.8]},
-{n:"Face Mask",c:"Oral Care",code:"606582190902",p:"RM9.90",pg:34,cc:"#e88b8b",pos:[2,20,17,1.8]},
-{n:"Dental Saliva Ejector",c:"Oral Care",code:"606582190933",p:"RM8.50",pg:34,cc:"#e88b8b",pos:[26,20,17,1.8]},
-{n:"Paper Cups",c:"Oral Care",code:"606582190940",p:"RM6.50",pg:34,cc:"#e88b8b",pos:[55,20,17,1.8]},
-{n:"Dental Bibs",c:"Oral Care",code:"606582190025",p:"RM79.00",pg:34,cc:"#e88b8b",pos:[2,60,17,1.8]},
-{n:"Examination Gloves Latex",c:"Oral Care",code:"",p:"RM18.90",pg:34,cc:"#e88b8b",pos:[26,60,17,1.8]},
-{n:"Examination Gloves Nitrile",c:"Oral Care",code:"",p:"RM18.90",pg:34,cc:"#e88b8b",pos:[55,60,17,1.8]},
-{n:"Ultradent Adult Toothbrush",c:"Oral Care",code:"606582190179",p:"RM8.50",pg:35,cc:"#e88b8b",pos:[2,21,17,1.8]},
-{n:"Sonic Toothbrush",c:"Oral Care",code:"",p:"RM28.90",pg:35,cc:"#e88b8b",pos:[26,21,23,1.8]},
-{n:"Toothbrush Orthodontic",c:"Oral Care",code:"602772348696",p:"RM8.50",pg:35,cc:"#e88b8b",pos:[55,21,17,1.8]},
-{n:"Kids Toothbrush (Training)",c:"Oral Care",code:"606582190162",p:"RM8.50",pg:35,cc:"#e88b8b",pos:[2,56,17,1.8]},
-{n:"Baby Toothbrush",c:"Oral Care",code:"606582190155",p:"RM8.50",pg:35,cc:"#e88b8b",pos:[26,56,17,1.8]},
-{n:"Thymol Antiseptic Mouthwash 110ML",c:"Oral Care",code:"606582185830",p:"RM8.90",pg:35,cc:"#e88b8b",pos:[55,56,17,1.8]},
-{n:"I-Shaped Interdental Brush",c:"Oral Care",code:"",p:"RM9.90",pg:36,cc:"#e88b8b",pos:[2,18,17,1.8]},
-{n:"L-Shaped Interdental Brush",c:"Oral Care",code:"",p:"RM7.90",pg:36,cc:"#e88b8b",pos:[26,18,17,1.8]},
-{n:"Brush Picks",c:"Oral Care",code:"",p:"RM9.90",pg:36,cc:"#e88b8b",pos:[55,18,17,1.8]},
-{n:"Mint Dental Floss 50m",c:"Oral Care",code:"",p:"RM7.50",pg:36,cc:"#e88b8b",pos:[2,48,17,1.8]},
-{n:"Dental Floss Pick 50pcs",c:"Oral Care",code:"",p:"RM4.90",pg:36,cc:"#e88b8b",pos:[26,48,17,1.8]},
-{n:"Eco Floss Picks 50pcs",c:"Oral Care",code:"",p:"RM5.90",pg:36,cc:"#e88b8b",pos:[55,48,17,1.8]},
-{n:"Orthodontic Floss Picks 50pcs",c:"Oral Care",code:"606582188510",p:"RM4.90",pg:36,cc:"#e88b8b",pos:[2,76,17,1.8]},
-{n:"Two Sided Tongue Cleaner",c:"Oral Care",code:"",p:"RM4.90",pg:36,cc:"#e88b8b",pos:[26,76,17,1.8]},
-{n:"Compression Stocking Knee High Class 1",c:"Limb Series",code:"",p:"RM59.90",pg:37,cc:"#7ab8d9",pos:[3,38,19,2]},
-{n:"Compression Stocking Thigh High Class 1",c:"Limb Series",code:"",p:"RM79.00",pg:37,cc:"#7ab8d9",pos:[3,77,19,2]},
-{n:"Anti-Embolism Stocking",c:"Limb Series",code:"",p:"RM79.00",pg:38,cc:"#7ab8d9",pos:[3,27,19,2]},
-{n:"Silicone Heel Cups",c:"Limb Series",code:"",p:"RM35.00",pg:38,cc:"#7ab8d9",pos:[3,57,19,2]},
-{n:"Orthotic Insoles",c:"Limb Series",code:"",p:"RM68.00",pg:38,cc:"#7ab8d9",pos:[3,91,19,2]},
-{n:"Advanced Adjustable Knee Brace",c:"Limb Series",code:"665762575468",p:"RM89.90",pg:39,cc:"#7ab8d9",pos:[4,29,19,2]},
-{n:"Advanced Adjustable Elbow Brace",c:"Limb Series",code:"665752575475",p:"RM59.90",pg:39,cc:"#7ab8d9",pos:[44,29,19,2]},
-{n:"Advanced Adjustable Wrist Brace",c:"Limb Series",code:"665752575574",p:"RM24.90",pg:39,cc:"#7ab8d9",pos:[4,63,19,2]},
-{n:"Advanced Adjustable Ankle Brace",c:"Limb Series",code:"0741792604860",p:"RM55.90",pg:39,cc:"#7ab8d9",pos:[37,63,19,2]},
-{n:"Everyday Knee Support (Beige)",c:"Limb Series",code:"",p:"RM22.90",pg:40,cc:"#7ab8d9",pos:[2,15,18,1.8]},
-{n:"Everyday Knee Support (Black)",c:"Limb Series",code:"",p:"RM22.90",pg:40,cc:"#7ab8d9",pos:[26,15,18,1.8]},
-{n:"Compression Knee Support",c:"Limb Series",code:"",p:"RM19.90",pg:40,cc:"#7ab8d9",pos:[55,15,17,1.8]},
-{n:"Osteoarthritis Knee Support",c:"Limb Series",code:"",p:"RM29.90",pg:40,cc:"#7ab8d9",pos:[2,48,17,1.8]},
-{n:"Everyday Ankle Support (Beige)",c:"Limb Series",code:"",p:"RM22.90",pg:40,cc:"#7ab8d9",pos:[26,48,17,1.8]},
-{n:"Everyday Ankle Support (Black)",c:"Limb Series",code:"",p:"RM22.90",pg:40,cc:"#7ab8d9",pos:[55,48,17,1.8]},
-{n:"Everyday Wrist Support",c:"Limb Series",code:"",p:"RM22.90",pg:40,cc:"#7ab8d9",pos:[2,80,17,1.8]},
-{n:"Abdominal Binder",c:"Limb Series",code:"",p:"RM39.00",pg:41,cc:"#7ab8d9",pos:[2,20,17,1.8]},
-{n:"Back Brace",c:"Limb Series",code:"",p:"RM95.00",pg:41,cc:"#7ab8d9",pos:[26,20,18,1.8]},
-{n:"Lumbosacral Support",c:"Limb Series",code:"",p:"RM199.00",pg:41,cc:"#7ab8d9",pos:[55,20,19,1.8]},
-{n:"Maternity Belt",c:"Limb Series",code:"0741792604853",p:"RM39.00",pg:41,cc:"#7ab8d9",pos:[2,57,17,1.8]},
-{n:"Soft Cervical Collar",c:"Limb Series",code:"",p:"RM33.00",pg:41,cc:"#7ab8d9",pos:[26,57,17,1.8]},
-{n:"Back Brace Adjustable Easy Pull Mesh",c:"Limb Series",code:"",p:"RM179.90",pg:41,cc:"#7ab8d9",pos:[55,57,19,1.8]},
-{n:"Mesh Arm Sling with Foam Pad",c:"Limb Series",code:"",p:"RM21.90",pg:42,cc:"#7ab8d9",pos:[4,25,19,2]},
-{n:"Cloth Arm Sling",c:"Limb Series",code:"",p:"RM21.90",pg:42,cc:"#7ab8d9",pos:[44,25,19,2]},
-{n:"Child Arm Sling",c:"Limb Series",code:"",p:"RM19.00",pg:42,cc:"#7ab8d9",pos:[4,63,19,2]},
-{n:"Adjustable Shoulder Support",c:"Limb Series",code:"606582184390",p:"RM54.90",pg:42,cc:"#7ab8d9",pos:[37,63,19,2]},
-{n:"Ice & Hot Bag (S/M/L)",c:"Patch/Cold&Hot",code:"",p:"RM15.50-19.90",pg:43,cc:"#3b5998",pos:[2,27,27,2]},
-{n:"Cold Hot Pack (300g/500g)",c:"Patch/Cold&Hot",code:"",p:"RM14.50/22.50",pg:43,cc:"#3b5998",pos:[2,55,21,2]},
-{n:"Hot Water Bag 2L",c:"Patch/Cold&Hot",code:"",p:"RM9.70",pg:43,cc:"#3b5998",pos:[2,87,17,2]},
-{n:"Fever Cooling Patch 12pcs",c:"Patch/Cold&Hot",code:"",p:"RM12.00",pg:44,cc:"#3b5998",pos:[4,23,19,1.8]},
-{n:"Cooling Relief Ice Gel Bandage",c:"Patch/Cold&Hot",code:"",p:"RM19.90",pg:44,cc:"#3b5998",pos:[37,23,19,1.8]},
-{n:"Pain Relief Cold Patch",c:"Patch/Cold&Hot",code:"",p:"RM15.90",pg:44,cc:"#3b5998",pos:[4,60,17,1.8]},
-{n:"Far Infrared Pain Relief Hot Patch",c:"Patch/Cold&Hot",code:"606582183355",p:"RM15.90",pg:44,cc:"#3b5998",pos:[37,60,17,1.8]},
-{n:"Bath Wipes Showerless (10 wipes)",c:"Patch/Cold&Hot",code:"",p:"RM9.90",pg:45,cc:"#3b5998",pos:[3,25,17,1.8]},
-{n:"Aloe Vera Wet Wipes (40 wipes)",c:"Patch/Cold&Hot",code:"",p:"RM7.90",pg:45,cc:"#3b5998",pos:[3,58,17,1.8]},
-{n:"Aloe Vera Wet Wipes Travel Pack (10x3)",c:"Patch/Cold&Hot",code:"",p:"RM1.00",pg:45,cc:"#3b5998",pos:[3,89,15,1.8]},
-{n:"Evin Pregnancy Test Cassette (40pcs/box)",c:"Pregnancy Test",code:"",p:"RM196/box",pg:46,cc:"#3b5998",pos:[3,28,23,2.2]},
-{n:"Evin Pregnancy Test Midstream (1 PC)",c:"Pregnancy Test",code:"",p:"RM7.90",pg:46,cc:"#3b5998",pos:[3,55,21,2]},
-{n:"Evin Digital HCG Weekly Pregnancy Test",c:"Pregnancy Test",code:"",p:"RM29.90",pg:46,cc:"#3b5998",pos:[3,86,23,2]},
-{n:"Sinus Rinse Refill Packets 30S",c:"Baby & Mother",code:"753275121856",p:"RM20.90",pg:47,cc:"#5bc5c2",pos:[2,24,17,1.8]},
-{n:"Sinus Rinse Starter Kits 10S",c:"Baby & Mother",code:"753275121849",p:"RM24.90",pg:47,cc:"#5bc5c2",pos:[26,24,17,1.8]},
-{n:"Nasal Aspirator",c:"Baby & Mother",code:"651973814844",p:"RM21.90",pg:47,cc:"#5bc5c2",pos:[55,24,17,1.8]},
-{n:"Electric Nasal Aspirator",c:"Baby & Mother",code:"606582190087",p:"RM99.90",pg:47,cc:"#5bc5c2",pos:[3,73,17,2]},
-{n:"Hypertonic Nasal Spray 50ML",c:"Baby & Mother",code:"608011924560",p:"RM24.90",pg:48,cc:"#5bc5c2",pos:[2,24,25,1.8]},
-{n:"Hypertonic Nasal Spray 100ML",c:"Baby & Mother",code:"606582190513",p:"RM29.90",pg:48,cc:"#5bc5c2",pos:[2,24,25,1.8]},
-{n:"Isotonic Nasal Spray 50ML",c:"Baby & Mother",code:"608011924553",p:"RM19.90",pg:48,cc:"#5bc5c2",pos:[26,24,25,1.8]},
-{n:"Isotonic Nasal Spray 100ML",c:"Baby & Mother",code:"606582185861",p:"RM24.90",pg:48,cc:"#5bc5c2",pos:[26,24,25,1.8]},
-{n:"Baby Isotonic Nasal Spray 85ML",c:"Baby & Mother",code:"606582185243",p:"RM79.90",pg:48,cc:"#5bc5c2",pos:[2,66,17,1.8]},
-{n:"Tulip Manual Breastpump",c:"Baby & Mother",code:"",p:"RM49.00",pg:49,cc:"#5bc5c2",pos:[2,19,17,1.8]},
-{n:"Sakura Manual Breastpump",c:"Baby & Mother",code:"",p:"RM89.00",pg:49,cc:"#5bc5c2",pos:[26,19,17,1.8]},
-{n:"Begonia Manual Breast Pump",c:"Baby & Mother",code:"",p:"RM69.00",pg:49,cc:"#5bc5c2",pos:[55,19,17,1.8]},
-{n:"Daisy Wearable Electric Breastpump",c:"Baby & Mother",code:"",p:"RM199.00",pg:49,cc:"#5bc5c2",pos:[2,58,17,1.8]},
-{n:"Primrose Double Electric Breastpump",c:"Baby & Mother",code:"",p:"RM199.00",pg:49,cc:"#5bc5c2",pos:[26,58,17,1.8]},
-{n:"Kids Cotton Buds Container 100pcs",c:"Baby & Mother",code:"",p:"RM4.90",pg:50,cc:"#5bc5c2",pos:[2,19,17,1.8]},
-{n:"Adult Cotton Buds 80pcs/bag 3 bags",c:"Baby & Mother",code:"",p:"RM3.00",pg:50,cc:"#5bc5c2",pos:[26,19,17,1.8]},
-{n:"Cotton Balls 100pcs/bag 2 bags",c:"Baby & Mother",code:"",p:"RM6.90",pg:50,cc:"#5bc5c2",pos:[55,19,17,1.8]},
-{n:"Kids Cotton Buds Bag 100pcs",c:"Baby & Mother",code:"",p:"RM3.90",pg:50,cc:"#5bc5c2",pos:[2,57,17,1.8]},
-{n:"Facial Cotton 100pcs",c:"Baby & Mother",code:"",p:"RM5.50",pg:50,cc:"#5bc5c2",pos:[26,57,17,1.8]},
-{n:"Cotton Wool 300g",c:"Baby & Mother",code:"",p:"RM8.50",pg:50,cc:"#5bc5c2",pos:[55,57,17,1.8]},
-{n:"Breast Milk Storage Bags 8oz/240ML",c:"Baby & Mother",code:"",p:"RM14.50",pg:51,cc:"#5bc5c2",pos:[2,19,17,1.8]},
-{n:"Breast Milk Storage Bags 5oz/150ML",c:"Baby & Mother",code:"",p:"RM11.90",pg:51,cc:"#5bc5c2",pos:[26,19,17,1.8]},
-{n:"Breast Milk Storage Bags 3.5oz/100ML",c:"Baby & Mother",code:"",p:"RM9.90",pg:51,cc:"#5bc5c2",pos:[55,19,17,1.8]},
-{n:"Disposable Breastpad 40pcs",c:"Baby & Mother",code:"",p:"RM17.90",pg:51,cc:"#5bc5c2",pos:[2,57,17,1.8]},
-{n:"Silicone Nipple Shield",c:"Baby & Mother",code:"",p:"RM11.50",pg:51,cc:"#5bc5c2",pos:[26,57,17,1.8]},
-{n:"PPSU Baby Bottle Premium 240ML",c:"Baby & Mother",code:"",p:"RM29.90",pg:52,cc:"#5bc5c2",pos:[2,19,17,1.8]},
-{n:"Wide Neck Short 130ML",c:"Baby & Mother",code:"",p:"RM10.90",pg:52,cc:"#5bc5c2",pos:[26,19,17,1.8]},
-{n:"Wide Neck Tall 300ML",c:"Baby & Mother",code:"",p:"RM11.90",pg:52,cc:"#5bc5c2",pos:[55,19,17,1.8]},
-{n:"Cute Baby Bottle 280ML",c:"Baby & Mother",code:"",p:"RM19.90",pg:52,cc:"#5bc5c2",pos:[2,57,17,1.8]},
-{n:"Transitional Sippy Cup 300ML",c:"Baby & Mother",code:"",p:"RM19.90",pg:52,cc:"#5bc5c2",pos:[26,57,17,1.8]},
-{n:"Baby Milk Storage Bottle 300ML",c:"Baby & Mother",code:"",p:"RM5.90",pg:52,cc:"#5bc5c2",pos:[55,57,17,1.8]},
-{n:"2pcs Fiore Teats / S",c:"Baby & Mother",code:"",p:"RM9.90",pg:54,cc:"#5bc5c2",pos:[2,27,17,1.8]},
-{n:"2pcs Fiore Teats / M",c:"Baby & Mother",code:"",p:"RM9.90",pg:54,cc:"#5bc5c2",pos:[37,27,17,1.8]},
-{n:"2pcs Fiore Teats / L",c:"Baby & Mother",code:"",p:"RM9.90",pg:54,cc:"#5bc5c2",pos:[2,63,17,1.8]},
-{n:"2pcs Fiore Teats / XL",c:"Baby & Mother",code:"",p:"RM9.90",pg:54,cc:"#5bc5c2",pos:[37,63,17,1.8]},
-{n:"Silicone Finger Baby Brush",c:"Baby & Mother",code:"",p:"RM6.90",pg:55,cc:"#5bc5c2",pos:[2,16,17,1.8]},
-{n:"Silicone Pacifier Oblate",c:"Baby & Mother",code:"",p:"RM5.90",pg:55,cc:"#5bc5c2",pos:[26,16,17,1.8]},
-{n:"Silicone Pacifier Normal",c:"Baby & Mother",code:"",p:"RM5.50",pg:55,cc:"#5bc5c2",pos:[55,16,17,1.8]},
-{n:"Mosquito Repellent Patch 12pcs",c:"Baby & Mother",code:"721352613907",p:"RM6.90",pg:55,cc:"#5bc5c2",pos:[2,46,15,1.8]},
-{n:"Mosquito Spray Baby Friendly 100ML",c:"Baby & Mother",code:"602772350149",p:"RM13.90",pg:55,cc:"#5bc5c2",pos:[26,46,17,1.8]},
-{n:"Sun Care Water Resistant",c:"Baby & Mother",code:"",p:"RM49.00",pg:55,cc:"#5bc5c2",pos:[55,46,17,1.8]},
-{n:"Baby Diapers Lightweight (S)",c:"Baby & Mother",code:"606582186028",p:"RM28.90",pg:55,cc:"#5bc5c2",pos:[18,93,34,1.8]},
-{n:"Baby Diapers Lightweight (M)",c:"Baby & Mother",code:"606582186035",p:"RM29.90",pg:55,cc:"#5bc5c2",pos:[18,93,34,1.8]},
-{n:"Baby Diapers Lightweight (L)",c:"Baby & Mother",code:"606582186042",p:"RM31.90",pg:55,cc:"#5bc5c2",pos:[18,93,34,1.8]},
-{n:"Baby Diapers Lightweight (XL)",c:"Baby & Mother",code:"606582186059",p:"RM32.90",pg:55,cc:"#5bc5c2",pos:[18,93,34,1.8]},
-{n:"Eye Patch 1 PC",c:"Daily Care",code:"",p:"RM9.90",pg:56,cc:"#8b6bae",pos:[2,19,17,1.8]},
-{n:"Adhesive Eye Patch Kids",c:"Daily Care",code:"606582184314",p:"RM5.00",pg:56,cc:"#8b6bae",pos:[26,19,17,1.8]},
-{n:"Adhesive Eye Patch Adults",c:"Daily Care",code:"606582184345",p:"RM10.90",pg:56,cc:"#8b6bae",pos:[55,19,17,1.8]},
-{n:"Ear Plugs 2 Pairs",c:"Daily Care",code:"",p:"RM7.90",pg:56,cc:"#8b6bae",pos:[2,58,17,1.8]},
-{n:"Swimming Ear Plugs 1 Pair",c:"Daily Care",code:"",p:"RM9.90",pg:56,cc:"#8b6bae",pos:[26,58,17,1.8]},
-{n:"Pill Cutter & Crusher",c:"Pill Compartment",code:"",p:"RM9.90",pg:57,cc:"#8b6bae",pos:[2,18,17,1.8]},
-{n:"Pill Cutter with Lock",c:"Pill Compartment",code:"",p:"RM10.90",pg:57,cc:"#8b6bae",pos:[26,18,17,1.8]},
-{n:"Pill Cutter Deluxe",c:"Pill Compartment",code:"",p:"RM11.90",pg:57,cc:"#8b6bae",pos:[55,18,17,1.8]},
-{n:"Pill Cutter Anti-Slip Grip",c:"Pill Compartment",code:"",p:"RM10.90",pg:57,cc:"#8b6bae",pos:[2,57,17,1.8]},
-{n:"Pill Cutter",c:"Pill Compartment",code:"",p:"RM9.90",pg:57,cc:"#8b6bae",pos:[26,57,17,1.8]},
-{n:"Pill Cutter Soft Silicone Premium Blade",c:"Pill Compartment",code:"",p:"RM11.90",pg:57,cc:"#8b6bae",pos:[55,57,17,1.8]},
-{n:"Day and Night Pill Planner",c:"Pill Compartment",code:"753275121627",p:"RM4.90",pg:58,cc:"#8b6bae",pos:[2,18,17,1.8]},
-{n:"Detachable Pill Planner 14 Compartment",c:"Pill Compartment",code:"",p:"RM11.90",pg:58,cc:"#8b6bae",pos:[26,18,17,1.8]},
-{n:"Weekly Pill Planner 21 Compartment",c:"Pill Compartment",code:"",p:"RM12.90",pg:58,cc:"#8b6bae",pos:[55,18,17,1.8]},
-{n:"Seven Day Pill Planner",c:"Pill Compartment",code:"",p:"RM5.50",pg:58,cc:"#8b6bae",pos:[2,55,17,1.8]},
-{n:"Daily Pill Planner 4 Compartment",c:"Pill Compartment",code:"",p:"RM5.00",pg:58,cc:"#8b6bae",pos:[26,55,17,1.8]},
-{n:"Pill Planner 8 Compartment",c:"Pill Compartment",code:"",p:"RM7.90",pg:58,cc:"#8b6bae",pos:[55,55,17,1.8]},
-{n:"Excell AA Battery 4pcs",c:"Batteries",code:"6930311267257",p:"RM8.50",pg:59,cc:"#333",pos:[3,36,19,2]},
-{n:"Excell AAA Battery 4pcs",c:"Batteries",code:"6930311267318",p:"RM7.90",pg:59,cc:"#333",pos:[26,36,19,2]},
-{n:"Lithium Button Cell CR2032 5pcs",c:"Batteries",code:"6930311267783",p:"RM9.90",pg:59,cc:"#333",pos:[55,36,19,2]},
-{n:"Nail Clipper Small with File",c:"Beauty",code:"602772349648",p:"RM108",pg:60,cc:"#f5a0b5",pos:[1,19,15,1.5]},
-{n:"Nail Clipper Large",c:"Beauty",code:"602772349624",p:"RM58.90",pg:60,cc:"#f5a0b5",pos:[48,19,17,1.5]},
-{n:"Stainless Steel Tongue Scrapper 2pcs",c:"Beauty",code:"602772349716",p:"RM4.90",pg:60,cc:"#f5a0b5",pos:[1,34,15,1.5]},
-{n:"Plastic Tongue Scrapper 2pcs",c:"Beauty",code:"602772349662",p:"RM2.90",pg:60,cc:"#f5a0b5",pos:[48,34,15,1.5]},
-{n:"Stainless Steel Ear Digger 2pcs",c:"Beauty",code:"602772350118",p:"RM3.90",pg:60,cc:"#f5a0b5",pos:[1,49,15,1.5]},
-{n:"Plastic Ear Digger with LED Light 1pc",c:"Beauty",code:"602772349693",p:"RM4.90",pg:60,cc:"#f5a0b5",pos:[48,49,15,1.5]},
-{n:"Wooden Ear Digger 2pcs",c:"Beauty",code:"602772349709",p:"RM2.90",pg:60,cc:"#f5a0b5",pos:[1,63,15,1.5]},
-{n:"Facial Cleansing Sponge Round 1pc",c:"Beauty",code:"602772349778",p:"RM6.00",pg:60,cc:"#f5a0b5",pos:[48,63,15,1.5]},
-{n:"Facial Cleansing Sponge Oval 1pc",c:"Beauty",code:"602772349785",p:"RM6.00",pg:60,cc:"#f5a0b5",pos:[1,80,15,1.5]},
-{n:"Make Up Sponge Round 1pc",c:"Beauty",code:"602772349792",p:"RM4.90",pg:60,cc:"#f5a0b5",pos:[48,80,15,1.5]},
-{n:"Eyebrow Tweezer S 1pc",c:"Beauty",code:"602772349723",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[1,17,15,1.5]},
-{n:"Slant Tip Eyebrow Tweezer 1pc",c:"Beauty",code:"602772349730",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[48,17,15,1.5]},
-{n:"Flat Tip Eyebrow Tweezer 1pc",c:"Beauty",code:"602772349747",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[1,32.5,15,1.5]},
-{n:"Eyebrow Trimmer 3pc",c:"Beauty",code:"602772349891",p:"RM8.90",pg:61,cc:"#f5a0b5",pos:[48,32.5,15,1.5]},
-{n:"Pimple Remover Hook End 1pc",c:"Beauty",code:"602772349761",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[1,47.5,15,1.5]},
-{n:"Pimple Remover Sharp End 1pc",c:"Beauty",code:"602772349754",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[48,47.5,15,1.5]},
-{n:"Stainless Steel Scissors 1pc",c:"Beauty",code:"602772349679",p:"RM8.50",pg:61,cc:"#f5a0b5",pos:[1,62.5,15,1.5]},
-{n:"Stainless Steel Nose Hair Scissors 1pc",c:"Beauty",code:"602772349686",p:"RM7.90",pg:61,cc:"#f5a0b5",pos:[48,62.5,15,1.5]},
-{n:"Safety Pin 20pcs",c:"Beauty",code:"602772349808",p:"RM1.90",pg:61,cc:"#f5a0b5",pos:[1,78.5,15,1.5]},
-{n:"Colourful Baby Safety Pin 3pcs",c:"Beauty",code:"602772349815",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[48,78.5,15,1.5]},
-{n:"Shower Cap 1pc",c:"Beauty",code:"602772349617",p:"RM6.50",pg:62,cc:"#f5a0b5",pos:[1,16,15,1.5]},
-{n:"Thick Rubber Band Black 3pcs",c:"Beauty",code:"602772349907",p:"RM2.10",pg:62,cc:"#f5a0b5",pos:[48,16,15,1.5]},
-{n:"Lice Comb 1pc",c:"Beauty",code:"602772349914",p:"RM2.90",pg:62,cc:"#f5a0b5",pos:[1,30.5,15,1.5]},
-{n:"Plastic Comb 1pc",c:"Beauty",code:"602772349921",p:"RM3.50",pg:62,cc:"#f5a0b5",pos:[48,30.5,15,1.5]},
-{n:"Biodegradable Comb 1pc",c:"Beauty",code:"602772349938",p:"RM3.50",pg:62,cc:"#f5a0b5",pos:[1,46.5,15,1.5]},
-{n:"Hair Dye Brush",c:"Beauty",code:"602772349945",p:"RM2.90",pg:62,cc:"#f5a0b5",pos:[48,46.5,15,1.5]},
-{n:"Sharp End Nail File 1pc",c:"Beauty",code:"602772349969",p:"RM2.90",pg:62,cc:"#f5a0b5",pos:[1,62,15,1.5]},
-{n:"Nail File 2pcs",c:"Beauty",code:"602772349976",p:"RM2.50",pg:62,cc:"#f5a0b5",pos:[48,62,15,1.5]},
-{n:"Foot Callus Remover with File 1pc",c:"Beauty",code:"602772349983",p:"RM6.90",pg:62,cc:"#f5a0b5",pos:[1,78.5,15,1.5]},
-{n:"Foot Pumic Stone 1pc",c:"Beauty",code:"602772349952",p:"RM5.90",pg:62,cc:"#f5a0b5",pos:[48,78.5,15,1.5]},
-{n:"Rain Poncho 1pc",c:"Beauty",code:"602772349990",p:"RM4.90",pg:63,cc:"#f5a0b5",pos:[1,17,15,1.5]},
-{n:"Shower Ball 1pc",c:"Beauty",code:"602772350002",p:"RM5.90",pg:63,cc:"#f5a0b5",pos:[48,17,15,1.5]},
-{n:"Pantyhose Stocking 1 Pair",c:"Beauty",code:"602772350033",p:"RM7.90",pg:63,cc:"#f5a0b5",pos:[1,32.5,15,1.5]},
-{n:"Bath Brush 1pc",c:"Beauty",code:"602772350040",p:"RM13.50",pg:63,cc:"#f5a0b5",pos:[48,32.5,17,1.5]},
-{n:"Small Container 2pcs",c:"Beauty",code:"602772350019",p:"RM5.90",pg:63,cc:"#f5a0b5",pos:[1,53.5,15,1.5]},
-{n:"Empty Tube Container 30ML 1pc",c:"Beauty",code:"602772350026",p:"RM3.90",pg:63,cc:"#f5a0b5",pos:[26,53.5,15,1.5]},
-{n:"Empty Spray Bottle 30ml",c:"Beauty",code:"602772350088",p:"RM4.50",pg:63,cc:"#f5a0b5",pos:[1,76,17,1.5]},
-{n:"Empty Spray Bottle 50ml",c:"Beauty",code:"602772350095",p:"RM5.90",pg:63,cc:"#f5a0b5",pos:[1,76,17,1.5]},
-{n:"Empty Spray Bottle 100ml",c:"Beauty",code:"602772350101",p:"RM6.90",pg:63,cc:"#f5a0b5",pos:[1,76,17,1.5]},
-{n:"Empty Pump Bottle 30ml",c:"Beauty",code:"602772350057",p:"RM4.90",pg:63,cc:"#f5a0b5",pos:[37,76,17,1.5]},
-{n:"Empty Pump Bottle 50ml",c:"Beauty",code:"602772350064",p:"RM5.90",pg:63,cc:"#f5a0b5",pos:[37,76,17,1.5]},
-{n:"Empty Pump Bottle 100ml",c:"Beauty",code:"602772350071",p:"RM6.90",pg:63,cc:"#f5a0b5",pos:[37,76,17,1.5]}
+{n:"Standard Wheelchair",c:"Rehabilitation",code:"760851507362",p:"RM299.00",pg:5,cc:"#5bc5c2",pos:[5,28.5,26.67,2.29]},
+{n:"Lightweight Steel Flip Up Armrest (PVC)",c:"Rehabilitation",code:"602772349174",p:"RM399.90",pg:5,cc:"#5bc5c2",pos:[52,27,26.67,2.29]},
+{n:"Aluminium Flip Back Arm Rest",c:"Rehabilitation",code:"721352613457",p:"RM499.00",pg:5,cc:"#5bc5c2",pos:[5,56.5,26.67,2.29]},
+{n:"Alum Lightweight Manual Wheelchair Flip Up",c:"Rehabilitation",code:"753275121955",p:"RM489.00",pg:5,cc:"#5bc5c2",pos:[52,57,26.67,2.29]},
+{n:"Aluminium Pushchair",c:"Rehabilitation",code:"753275121962",p:"RM499.00",pg:5,cc:"#5bc5c2",pos:[52,73.5,26.67,2.29]},
+{n:"Alum. Flip Up Arm Rest (PVC)",c:"Rehabilitation",code:"606582183683",p:"RM499.00",pg:6,cc:"#5bc5c2",pos:[5,27,26.67,2.29]},
+{n:"Alum. Flip Up Arm Rest Nylon",c:"Rehabilitation",code:"606582183652",p:"RM499.00",pg:6,cc:"#5bc5c2",pos:[52,27,26.67,2.29]},
+{n:"Travel Wheelchair Aluminium with Carrier Bag",c:"Rehabilitation",code:"753275121931",p:"RM399.00",pg:6,cc:"#5bc5c2",pos:[5,71,26.67,2.29]},
+{n:"Steel Commode Wheelchair",c:"Rehabilitation",code:"753275121979",p:"RM479.00",pg:6,cc:"#5bc5c2",pos:[52,70.5,26.67,2.29]},
+{n:"Reclining Wheelchair",c:"Rehabilitation",code:"753275121941",p:"RM659.00",pg:7,cc:"#5bc5c2",pos:[5,27.5,26.67,2.29]},
+{n:"Reclining Wheelchair (with bucket)",c:"Rehabilitation",code:"753275122389",p:"RM699.00",pg:7,cc:"#5bc5c2",pos:[52,26.5,26.67,2.29]},
+{n:"Heavy Duty Wheelchair",c:"Rehabilitation",code:"753275120934",p:"RM729.00",pg:7,cc:"#5bc5c2",pos:[5,70,26.67,2.29]},
+{n:"Heavy Duty Wheelchair (standard type)",c:"Rehabilitation",code:"602772349181",p:"RM589.00",pg:7,cc:"#5bc5c2",pos:[52,69.5,26.67,2.29]},
+{n:"EVIN Auto Wheelchair Travel Steel",c:"Rehabilitation",code:"602772350521",p:"RM2,699",pg:8,cc:"#5bc5c2",pos:[3,24,26.67,2.29]},
+{n:"EVIN Auto Wheelchair Travel Alum/Deluxe",c:"Rehabilitation",code:"602772350538",p:"RM2,699",pg:8,cc:"#5bc5c2",pos:[27,24,26.67,2.29]},
+{n:"Evin Auto Wheelchair",c:"Rehabilitation",code:"753275122280",p:"RM2,999.00",pg:8,cc:"#5bc5c2",pos:[56,24,26.67,2.29]},
+{n:"Electric Wheelchair Standard",c:"Rehabilitation",code:"606582190438",p:"RM1,699",pg:8,cc:"#5bc5c2",pos:[3,73,26.67,2.29]},
+{n:"Electric Wheelchair Executive",c:"Rehabilitation",code:"606582190445",p:"RM1,999.00",pg:8,cc:"#5bc5c2",pos:[27,73,26.67,2.29]},
+{n:"Electric Wheelchair Premium Heavy Duty",c:"Rehabilitation",code:"606582190452",p:"RM2,799.00",pg:8,cc:"#5bc5c2",pos:[56,72,26.67,2.29]},
+{n:"Hospital Bed 2 Function",c:"Rehabilitation",code:"",p:"RM1,399",pg:9,cc:"#5bc5c2",pos:[3,33,26.67,2.29]},
+{n:"Hospital Bed 3 Function Manual",c:"Rehabilitation",code:"",p:"RM1,999",pg:9,cc:"#5bc5c2",pos:[27,33,26.67,2.29]},
+{n:"3 Crank 5 Functions Hospital Manual Bed",c:"Rehabilitation",code:"",p:"RM1,699",pg:9,cc:"#5bc5c2",pos:[56,33,26.67,2.29]},
+{n:"Hospital Bed 3 Function Auto",c:"Rehabilitation",code:"",p:"RM2,499",pg:9,cc:"#5bc5c2",pos:[3,91,26.67,2.29]},
+{n:"Hospital Bed 6 Function Auto",c:"Rehabilitation",code:"",p:"RM4,490",pg:9,cc:"#5bc5c2",pos:[27,91,26.67,2.29]},
+{n:"Mattress Canvas 8cm",c:"Rehabilitation",code:"",p:"RM199.00",pg:9,cc:"#5bc5c2",pos:[60,78,26.67,2.29]},
+{n:"Mattress PVC 10cm",c:"Rehabilitation",code:"",p:"RM400.00",pg:9,cc:"#5bc5c2",pos:[60,83,26.67,2.29]},
+{n:"Mattress PVC 20cm",c:"Rehabilitation",code:"",p:"RM650.00",pg:9,cc:"#5bc5c2",pos:[60,88,26.67,2.29]},
+{n:"Hospital Bed 2 Function Auto",c:"Rehabilitation",code:"",p:"RM1,399",pg:10,cc:"#5bc5c2",pos:[50,24.5,26.67,2.29]},
+{n:"Hospital Bed Manual 5-Function with Wheelchair",c:"Rehabilitation",code:"",p:"RM3,500",pg:10,cc:"#5bc5c2",pos:[50,50,26.67,2.29]},
+{n:"Overbed Table (manual knob)",c:"Rehabilitation",code:"",p:"RM239",pg:10,cc:"#5bc5c2",pos:[50,75,26.67,2.29]},
+{n:"Premium Hydraulic Overbed Table",c:"Rehabilitation",code:"",p:"RM399",pg:10,cc:"#5bc5c2",pos:[50,96.5,26.67,2.29]},
+{n:"ICU Electric Hospital Bed",c:"Rehabilitation",code:"",p:"RM19,999",pg:11,cc:"#5bc5c2",pos:[1,32,26.67,2.29]},
+{n:"Home Care Electric Rotating Bed",c:"Rehabilitation",code:"",p:"RM7,899",pg:11,cc:"#5bc5c2",pos:[23,32,26.67,2.29]},
+{n:"Home Care Electric 3 Functions Bed",c:"Rehabilitation",code:"",p:"RM2,999",pg:11,cc:"#5bc5c2",pos:[47,32,26.67,2.29]},
+{n:"Children 3 Functions Manual Bed",c:"Rehabilitation",code:"",p:"RM1,899",pg:11,cc:"#5bc5c2",pos:[71,32,26.67,2.29]},
+{n:"Baby Cot with Weighing Function",c:"Rehabilitation",code:"",p:"RM1,999",pg:11,cc:"#5bc5c2",pos:[1,59,26.67,2.29]},
+{n:"Head Lift Examination Table",c:"Rehabilitation",code:"",p:"RM689",pg:11,cc:"#5bc5c2",pos:[23,59,26.67,2.29]},
+{n:"Foldable Examination Table",c:"Rehabilitation",code:"",p:"RM539",pg:11,cc:"#5bc5c2",pos:[47,59,26.67,2.29]},
+{n:"Gynecological Examination Table",c:"Rehabilitation",code:"",p:"RM999",pg:11,cc:"#5bc5c2",pos:[71,59,26.67,2.29]},
+{n:"Transfer Stretcher with wheels",c:"Rehabilitation",code:"",p:"RM375",pg:11,cc:"#5bc5c2",pos:[1,90,26.67,2.29]},
+{n:"2-in-1 Stretcher with wheels",c:"Rehabilitation",code:"",p:"RM2,299",pg:11,cc:"#5bc5c2",pos:[23,90,26.67,2.29]},
+{n:"Advance Stretcher",c:"Rehabilitation",code:"",p:"RM2,699",pg:11,cc:"#5bc5c2",pos:[47,90,26.67,2.29]},
+{n:"Hydraulic Stretcher",c:"Rehabilitation",code:"",p:"RM12,999",pg:11,cc:"#5bc5c2",pos:[71,90,26.67,2.29]},
+{n:"3-drawer Bedside Cabinet",c:"Rehabilitation",code:"",p:"RM169",pg:12,cc:"#5bc5c2",pos:[2,38,26.67,2.29]},
+{n:"2-drawer Bedside Cabinet",c:"Rehabilitation",code:"",p:"RM169",pg:12,cc:"#5bc5c2",pos:[24,38,26.67,2.29]},
+{n:"Bath Bed (manual/electric)",c:"Rehabilitation",code:"",p:"RM6,259",pg:12,cc:"#5bc5c2",pos:[44,36.5,26.67,2.29]},
+{n:"Emergency Trolley",c:"Rehabilitation",code:"",p:"RM1,399",pg:12,cc:"#5bc5c2",pos:[70,38,26.67,2.29]},
+{n:"Emergency Trolley (with Bin & IV pole)",c:"Rehabilitation",code:"",p:"RM1,399",pg:12,cc:"#5bc5c2",pos:[2,73,26.67,2.29]},
+{n:"Stainless Steel Trolley",c:"Rehabilitation",code:"",p:"RM389",pg:12,cc:"#5bc5c2",pos:[24,73,26.67,2.29]},
+{n:"3-Seater Waiting Chair",c:"Rehabilitation",code:"",p:"RM380",pg:12,cc:"#5bc5c2",pos:[46,73,26.67,2.29]},
+{n:"Spray Screen",c:"Rehabilitation",code:"",p:"RM239",pg:12,cc:"#5bc5c2",pos:[70,73,26.67,2.29]},
+{n:"Operating Stool",c:"Rehabilitation",code:"",p:"RM199",pg:12,cc:"#5bc5c2",pos:[18,92,26.67,2.29]},
+{n:"Stainless Steel Dustbin",c:"Rehabilitation",code:"",p:"RM25",pg:13,cc:"#5bc5c2",pos:[2,37,26.67,2.29]},
+{n:"Defecate Disk",c:"Rehabilitation",code:"",p:"RM96",pg:13,cc:"#5bc5c2",pos:[24,37,26.67,2.29]},
+{n:"Treatment Disk",c:"Rehabilitation",code:"",p:"RM24",pg:13,cc:"#5bc5c2",pos:[46,37,26.67,2.29]},
+{n:"Disinfection Pot",c:"Rehabilitation",code:"",p:"RM89",pg:13,cc:"#5bc5c2",pos:[70,37,26.67,2.29]},
+{n:"2-in-1 Visitor Chair Bed",c:"Rehabilitation",code:"",p:"RM459",pg:13,cc:"#5bc5c2",pos:[2,72,26.67,2.29]},
+{n:"Blood Donation Chair",c:"Rehabilitation",code:"",p:"RM399",pg:13,cc:"#5bc5c2",pos:[24,72,26.67,2.29]},
+{n:"Hoist (Manual)",c:"Rehabilitation",code:"",p:"RM2,580",pg:13,cc:"#5bc5c2",pos:[46,72,26.67,2.29]},
+{n:"Hoist (Electric)",c:"Rehabilitation",code:"",p:"RM3,459",pg:13,cc:"#5bc5c2",pos:[46,72,26.67,2.29]},
+{n:"Hydraulic Transfer Chair",c:"Rehabilitation",code:"",p:"RM2,389",pg:13,cc:"#5bc5c2",pos:[70,72,26.67,2.29]},
+{n:"Dialysis Chair (manual)",c:"Rehabilitation",code:"",p:"RM3,999",pg:13,cc:"#5bc5c2",pos:[18,93,26.67,2.29]},
+{n:"Dialysis Chair (electric)",c:"Rehabilitation",code:"",p:"RM4,699",pg:13,cc:"#5bc5c2",pos:[18,93,26.67,2.29]},
+{n:"Dental Automated Chair",c:"Rehabilitation",code:"",p:"Available on Request",pg:13,cc:"#5bc5c2",pos:[55,93,26.67,2.29]},
+{n:"Alum. Walker Straight No Wheel",c:"Rehabilitation",code:"753275122266",p:"RM95.00",pg:14,cc:"#5bc5c2",pos:[2,17,26.67,2.29]},
+{n:"Alum. Walker Straight with Wheels",c:"Rehabilitation",code:"721352613600",p:"RM109.00",pg:14,cc:"#5bc5c2",pos:[26,17,26.67,2.29]},
+{n:"Alum. Walker Curve No Wheel",c:"Rehabilitation",code:"753275122273",p:"RM99.00",pg:14,cc:"#5bc5c2",pos:[55,17,26.67,2.29]},
+{n:"AluminiumStraight Walker (white)",c:"Rehabilitation",code:"606582188862",p:"RMxxxx",pg:14,cc:"#5bc5c2",pos:[2,44,26.67,2.29]},
+{n:"Economy Walker Straight No Wheel",c:"Rehabilitation",code:"606582186394",p:"RM85.00",pg:14,cc:"#5bc5c2",pos:[26,44,26.67,2.29]},
+{n:"Economy Walker with Wheels",c:"Rehabilitation",code:"606582186400",p:"RM95.00",pg:14,cc:"#5bc5c2",pos:[55,44,26.67,2.29]},
+{n:"Evin 6-in-1 Walker Commode Shower Chair",c:"Rehabilitation",code:"753275122570",p:"RM199.00",pg:14,cc:"#5bc5c2",pos:[2,73.5,26.67,2.29]},
+{n:"Evin Walker with Wheel & Seat Alum",c:"Rehabilitation",code:"606582183560",p:"RM199.00",pg:14,cc:"#5bc5c2",pos:[26,73.5,26.67,2.29]},
+{n:"Alum Walker With Seat + Basket (Rollator)",c:"Rehabilitation",code:"606582183577",p:"RM299.00",pg:14,cc:"#5bc5c2",pos:[55,73.5,26.67,2.29]},
+{n:"Commode Chromed Steel No Wheel",c:"Rehabilitation",code:"743407105335",p:"RM168.00",pg:15,cc:"#5bc5c2",pos:[2,27,26.67,2.29]},
+{n:"Commode Chromed Steel With Wheel",c:"Rehabilitation",code:"743407105366",p:"RM198.00",pg:15,cc:"#5bc5c2",pos:[30,27,26.67,2.29]},
+{n:"Commode Chromed Steel With Wheel (economy)",c:"Rehabilitation",code:"721352613617",p:"RM99.00",pg:15,cc:"#5bc5c2",pos:[62,27,26.67,2.29]},
+{n:"Basic Commode Chair (No Bucket)",c:"Rehabilitation",code:"721352613624",p:"RM59.00",pg:15,cc:"#5bc5c2",pos:[7,65,26.67,2.29]},
+{n:"Basic Commode with Bucket",c:"Rehabilitation",code:"753275121948",p:"RM69.00",pg:15,cc:"#5bc5c2",pos:[30,65,26.67,2.29]},
+{n:"2-in-1 Commode Shower Chair No Wheels",c:"Rehabilitation",code:"606582186417",p:"RM249.00",pg:16,cc:"#5bc5c2",pos:[2,38,26.67,2.29]},
+{n:"Aluminium Commode with Wheel",c:"Rehabilitation",code:"721352613563",p:"RM298.00",pg:16,cc:"#5bc5c2",pos:[26,38,26.67,2.29]},
+{n:"3-in-1 Commode Shower Chair with Wheels",c:"Rehabilitation",code:"606582186424",p:"RM499.00",pg:16,cc:"#5bc5c2",pos:[55,38,26.67,2.29]},
+{n:"Aluminium Commode with Wheel Backrest Padded",c:"Rehabilitation",code:"721352613594",p:"RM399.00",pg:16,cc:"#5bc5c2",pos:[18,67,26.67,2.29]},
+{n:"Alum. Tripod Cane Wide Seat",c:"Rehabilitation",code:"602772349198",p:"RM59.00",pg:17,cc:"#5bc5c2",pos:[2,18,26.67,2.29]},
+{n:"Alum. Tripod Cane With Seat",c:"Rehabilitation",code:"753275121073",p:"RM49.00",pg:17,cc:"#5bc5c2",pos:[26,18,26.67,2.29]},
+{n:"Alum. Quad Cane Wide Base",c:"Rehabilitation",code:"753275120927",p:"RM39.00",pg:17,cc:"#5bc5c2",pos:[55,18,26.67,2.29]},
+{n:"Alum. Quad Cane Narrow Base",c:"Rehabilitation",code:"753275122297",p:"RM39.00",pg:17,cc:"#5bc5c2",pos:[2,44,26.67,2.29]},
+{n:"Walking Stick Foldable",c:"Rehabilitation",code:"760851507423",p:"RM26.00",pg:17,cc:"#5bc5c2",pos:[26,44,26.67,2.29]},
+{n:"Walking Stick Non Foldable",c:"Rehabilitation",code:"760851507430",p:"RM25.00",pg:17,cc:"#5bc5c2",pos:[55,44,26.67,2.29]},
+{n:"Aluminium Quad Cane High Base",c:"Rehabilitation",code:"753275122112",p:"RM44.90",pg:17,cc:"#5bc5c2",pos:[2,77,26.67,2.29]},
+{n:"Walking Stick Non Foldable Flexible Base",c:"Rehabilitation",code:"721352613532",p:"RM44.90",pg:17,cc:"#5bc5c2",pos:[26,77,26.67,2.29]},
+{n:"Walking Stick Non Foldable Small Quad Base",c:"Rehabilitation",code:"721352613549",p:"RM39.90",pg:17,cc:"#5bc5c2",pos:[55,77,26.67,2.29]},
+{n:"Kerusi Solat",c:"Rehabilitation",code:"753275122136",p:"RM49.00",pg:18,cc:"#5bc5c2",pos:[3,38,26.67,2.29]},
+{n:"Umbrella with Anti-Slip Tip",c:"Rehabilitation",code:"606582190544",p:"RM39.00",pg:18,cc:"#5bc5c2",pos:[27,38,26.67,2.29]},
+{n:"Umbrella with Adjustable Height",c:"Rehabilitation",code:"606582190551",p:"RM49.00",pg:18,cc:"#5bc5c2",pos:[56,38,26.67,2.29]},
+{n:"Aluminium Shoulder Crutch Pair",c:"Rehabilitation",code:"743407105342",p:"RM65.00",pg:18,cc:"#5bc5c2",pos:[7,76,26.67,2.29]},
+{n:"Elbow Crutch Pair",c:"Rehabilitation",code:"753275120743",p:"RM79.00",pg:18,cc:"#5bc5c2",pos:[48,76,26.67,2.29]},
+{n:"Ripple Mattress Bubble",c:"Rehabilitation",code:"721352612344",p:"RM199.00",pg:19,cc:"#5bc5c2",pos:[3,27,26.67,2.29]},
+{n:"Tubular Ripple Mattress",c:"Rehabilitation",code:"721352612351",p:"RM249.00",pg:19,cc:"#5bc5c2",pos:[26,27,26.67,2.29]},
+{n:"Bedpan with Cover",c:"Rehabilitation",code:"753275121566",p:"RM25.00",pg:19,cc:"#5bc5c2",pos:[55,27,26.67,2.29]},
+{n:"Bedpan without Cover",c:"Rehabilitation",code:"753275121559",p:"RM18.00",pg:19,cc:"#5bc5c2",pos:[3,72,26.67,2.29]},
+{n:"Urinal Unisex 1000ml",c:"Rehabilitation",code:"753275121580",p:"RM9.90",pg:19,cc:"#5bc5c2",pos:[26,72,26.67,2.29]},
+{n:"Sitz Bath with Bag",c:"Rehabilitation",code:"753275121573",p:"RM28.00",pg:19,cc:"#5bc5c2",pos:[55,72,26.67,2.29]},
+{n:"Topseal Underpad",c:"Rehabilitation",code:"",p:"RM11.80",pg:20,cc:"#5bc5c2",pos:[3,24,26.67,2.29]},
+{n:"Topseal Adult Pants (M/L/XL)",c:"Rehabilitation",code:"",p:"RM17.90-19.90",pg:20,cc:"#5bc5c2",pos:[3,56,26.67,2.29]},
+{n:"Topseal Adult Diapers (M/L/XL)",c:"Rehabilitation",code:"",p:"RM16.90-18.90",pg:20,cc:"#5bc5c2",pos:[3,88,26.67,2.29]},
+{n:"Rubber Tip for Walker 4 Pieces (28mm)",c:"Rehabilitation",code:"760851507133",p:"RM12.00",pg:21,cc:"#5bc5c2",pos:[2,13,26.67,2.29]},
+{n:"Commode Cover/ Seat/ wheels/ bucket",c:"Rehabilitation",code:"",p:"RM 30/ 30/ 15/ 15/ 30",pg:21,cc:"#5bc5c2",pos:[26,13,26.67,2.29]},
+{n:"Rubber Tip for Commode 4 Pieces (25mm)",c:"Rehabilitation",code:"753275121344",p:"RM14.50",pg:21,cc:"#5bc5c2",pos:[52,13,26.67,2.29]},
+{n:"Rubber Tip for Kerusi Solat (4pcs)",c:"Rehabilitation",code:"721352613389",p:"RM8.50",pg:21,cc:"#5bc5c2",pos:[76,13,26.67,2.29]},
+{n:"Rubber Tip for Tripod Cane Seat 3 Pieces",c:"Rehabilitation",code:"760851507256",p:"RM10.00",pg:21,cc:"#5bc5c2",pos:[2,30,26.67,2.29]},
+{n:"Quad Cane Rubber Tip 4 Pieces (narrow/wide)",c:"Rehabilitation",code:"753275122402",p:"RM12.00",pg:21,cc:"#5bc5c2",pos:[26,30,26.67,2.29]},
+{n:"Rubber Tip for Walking Stick 2 Pieces",c:"Rehabilitation",code:"760851507034",p:"RM8.00",pg:21,cc:"#5bc5c2",pos:[52,30,26.67,2.29]},
+{n:"Rubber Tip for flex Base 1pc",c:"Rehabilitation",code:"721352613396",p:"RM16.50",pg:21,cc:"#5bc5c2",pos:[76,30,26.67,2.29]},
+{n:"Rubber Tip for Shoulder Crutch 2 Pieces",c:"Rehabilitation",code:"760851507263",p:"RM8.00",pg:21,cc:"#5bc5c2",pos:[2,49,26.67,2.29]},
+{n:"Underarm Pad for Shoulder Crutch 2 Pieces",c:"Rehabilitation",code:"753275121337",p:"RM14.00",pg:21,cc:"#5bc5c2",pos:[26,49,26.67,2.29]},
+{n:"Handgrip for Shoulder Crutch 2 Pieces",c:"Rehabilitation",code:"753275122594",p:"RM14.00",pg:21,cc:"#5bc5c2",pos:[52,49,26.67,2.29]},
+{n:"Rubber Tip for small quad base 1pc",c:"Rehabilitation",code:"721352613402",p:"RM12.00",pg:21,cc:"#5bc5c2",pos:[76,49,26.67,2.29]},
+{n:"Handgrip for Elbow Crutch 2 Pieces",c:"Rehabilitation",code:"753275122600",p:"RM14.00",pg:21,cc:"#5bc5c2",pos:[2,67,26.67,2.29]},
+{n:"Tyre only (PU)- 20 inch, 24 inch",c:"Rehabilitation",code:"",p:"RM45.00-60.00",pg:21,cc:"#5bc5c2",pos:[26,67,26.67,2.29]},
+{n:"Rubber Tip for Elbow Crutch 2 Pieces",c:"Rehabilitation",code:"760851507317",p:"RM14.00",pg:21,cc:"#5bc5c2",pos:[52,67,26.67,2.29]},
+{n:"Wheelchair PVC seat Standard or lightweight WC",c:"Rehabilitation",code:"606582186608",p:"RM50.00",pg:21,cc:"#5bc5c2",pos:[76,67,26.67,2.29]},
+{n:"Bubble Mattress Only",c:"Rehabilitation",code:"606582186639",p:"RM80.00",pg:21,cc:"#5bc5c2",pos:[2,85,26.67,2.29]},
+{n:"Whole wheel (PU)- 6 inch, 16 inch, 20 inch, 24 inch",c:"Rehabilitation",code:"",p:"RM75.00-95.00",pg:21,cc:"#5bc5c2",pos:[26,85,26.67,2.29]},
+{n:"Wheelchair armrest",c:"Rehabilitation",code:"606582186615",p:"RM10.00",pg:21,cc:"#5bc5c2",pos:[52,85,26.67,2.29]},
+{n:"Battery for Electric Wheelchair Travel",c:"Rehabilitation",code:"606582186622",p:"RM285.00-RM335",pg:21,cc:"#5bc5c2",pos:[76,85,26.67,2.29]},
+{n:"Wound Dressing Brev 6X7CM (100pcs)",c:"Wound Dressing",code:"753275121436",p:"RM80.00",pg:22,cc:"#1b3a5c",pos:[2,21,26.67,2.29]},
+{n:"Wound Dressing Brev 10X10CM (50pcs)",c:"Wound Dressing",code:"753275121443",p:"RM82.50",pg:22,cc:"#1b3a5c",pos:[26,21,26.67,2.29]},
+{n:"Wound Dressing Post-Op 6X7CM (50pcs)",c:"Wound Dressing",code:"0032733519023",p:"RM45.00",pg:22,cc:"#1b3a5c",pos:[55,21,26.67,2.29]},
+{n:"Wound Dressing Post-Op 7X10CM (50pcs)",c:"Wound Dressing",code:"709081720264",p:"RM56.00",pg:22,cc:"#1b3a5c",pos:[2,58,26.67,2.29]},
+{n:"Wound Dressing Post-Op 10X10CM (25pcs)",c:"Wound Dressing",code:"0032733519016",p:"RM42.00",pg:22,cc:"#1b3a5c",pos:[26,58,26.67,2.29]},
+{n:"Wound Dressing Post-Op 9X15M (25pcs)",c:"Wound Dressing",code:"709081720288",p:"RM48.00",pg:22,cc:"#1b3a5c",pos:[55,58,26.67,2.29]},
+{n:"Wound Dressing Post-Op 10X20CM (25pcs)",c:"Wound Dressing",code:"0032733519030",p:"RM84.00",pg:23,cc:"#1b3a5c",pos:[2,21,26.67,2.29]},
+{n:"Wound Dressing Post-Op 10X25CM (25pcs)",c:"Wound Dressing",code:"709081720301",p:"RM84.00",pg:23,cc:"#1b3a5c",pos:[26,21,26.67,2.29]},
+{n:"Nonwoven Dressing Hypoa 6X7CM (50pcs)",c:"Wound Dressing",code:"709081720103",p:"RM40.00",pg:23,cc:"#1b3a5c",pos:[55,21,26.67,2.29]},
+{n:"Nonwoven Dressing Hypoa 10X10CM (25pcs)",c:"Wound Dressing",code:"709081720127",p:"RM40.00",pg:23,cc:"#1b3a5c",pos:[2,60,26.67,2.29]},
+{n:"Paraffin Gauze Dressing 10cmx10cm",c:"Wound Dressing",code:"602772350408",p:"RM25.00",pg:23,cc:"#1b3a5c",pos:[26,60,26.67,2.29]},
+{n:"Sterile Gamgee Dressing Pad 10x20cm",c:"Wound Dressing",code:"602772350484",p:"RM44.00",pg:23,cc:"#1b3a5c",pos:[55,60,26.67,2.29]},
+{n:"Sterile Gamgee Dressing Pad 20x20cm",c:"Wound Dressing",code:"602772350507",p:"RM52.00",pg:23,cc:"#1b3a5c",pos:[55,60,26.67,2.29]},
+{n:"Non Sterile Plain Gauze Swab 8Ply",c:"Disposable",code:"",p:"RM3.60/6.30/7.90",pg:24,cc:"#1b3a5c",pos:[2,24,26.67,2.29]},
+{n:"Sterile Plain Gauze Swab",c:"Disposable",code:"",p:"RM16/22.20/24",pg:24,cc:"#1b3a5c",pos:[55,24,26.67,2.29]},
+{n:"Non Sterile Non Woven Swab 4Ply",c:"Disposable",code:"",p:"RM4.70/5.40/6.70",pg:24,cc:"#1b3a5c",pos:[2,46,26.67,2.29]},
+{n:"Sterile Non Woven Swab 4Ply",c:"Disposable",code:"",p:"RM12/16/24",pg:24,cc:"#1b3a5c",pos:[55,46,26.67,2.29]},
+{n:"Non Woven Film Roll",c:"Disposable",code:"",p:"RM28.00",pg:24,cc:"#1b3a5c",pos:[2,67,26.67,2.29]},
+{n:"Transparent Film Roll",c:"Disposable",code:"",p:"RM32.00",pg:24,cc:"#1b3a5c",pos:[26,67,26.67,2.29]},
+{n:"Absorbent Gauze Roll 4Ply",c:"Disposable",code:"",p:"RM60.00",pg:24,cc:"#1b3a5c",pos:[2,82,26.67,2.29]},
+{n:"Gamgee Roll",c:"Disposable",code:"",p:"RM30.00",pg:24,cc:"#1b3a5c",pos:[55,82,26.67,2.29]},
+{n:"Self Adhesive Bandage",c:"Disposable",code:"",p:"RM3.50/5/6.50",pg:24,cc:"#1b3a5c",pos:[2,96,26.67,2.29]},
+{n:"Elastic Crepe Bandage",c:"Disposable",code:"",p:"RM14/18/24",pg:24,cc:"#1b3a5c",pos:[55,96,26.67,2.29]},
+{n:"Nonwoven Surgical Paper Tape 5m",c:"Wound Dressing",code:"",p:"RM19.00",pg:25,cc:"#1b3a5c",pos:[2,18,26.67,2.29]},
+{n:"Nonwoven Cloth Surgi-Pore Tape 9.1M",c:"Wound Dressing",code:"",p:"RM24.00",pg:25,cc:"#1b3a5c",pos:[26,18,26.67,2.29]},
+{n:"Sport Tape",c:"Wound Dressing",code:"606582184338",p:"RM10.90",pg:25,cc:"#1b3a5c",pos:[55,18,26.67,2.29]},
+{n:"Kinesiology Tape",c:"Wound Dressing",code:"606582184321",p:"RM10.90",pg:25,cc:"#1b3a5c",pos:[2,55,26.67,2.29]},
+{n:"Foley Catheter Latex",c:"Disposable",code:"",p:"RM3.20",pg:25,cc:"#1b3a5c",pos:[26,55,26.67,2.29]},
+{n:"Stomach Tube PVC",c:"Disposable",code:"",p:"RM2.50",pg:25,cc:"#1b3a5c",pos:[55,55,26.67,2.29]},
+{n:"Urine Bag 2L T Valve 90CM",c:"Disposable",code:"602772348214",p:"RM2.50",pg:26,cc:"#1b3a5c",pos:[2,13,26.67,2.29]},
+{n:"Sodium Chloride 0.9% 500ML",c:"Disposable",code:"606582190322",p:"RM6.00",pg:26,cc:"#1b3a5c",pos:[46,13,26.67,2.29]},
+{n:"Sodium Chloride 0.9% 1000ML",c:"Disposable",code:"606582190339",p:"RM9.00",pg:26,cc:"#1b3a5c",pos:[46,13,26.67,2.29]},
+{n:"Insulin Pen Needle",c:"Disposable",code:"",p:"RM31.90",pg:26,cc:"#1b3a5c",pos:[72,13,26.67,2.29]},
+{n:"Disposable Syringe Luer Lock",c:"Disposable",code:"",p:"RM60-100",pg:26,cc:"#1b3a5c",pos:[24,43,26.67,2.29]},
+{n:"First Aid Kit Pouch",c:"Disposable",code:"606582190827",p:"RM24.90",pg:26,cc:"#1b3a5c",pos:[2,70,26.67,2.29]},
+{n:"First Aid Kit Box",c:"Disposable",code:"606582190834",p:"RM18.90",pg:26,cc:"#1b3a5c",pos:[24,70,26.67,2.29]},
+{n:"First Aid Kit Bag",c:"Disposable",code:"606582190841",p:"RM26.90",pg:26,cc:"#1b3a5c",pos:[48,70,26.67,2.29]},
+{n:"Wooden Tongue Depressor",c:"Disposable",code:"606582189050",p:"RM6.50",pg:26,cc:"#1b3a5c",pos:[72,70,26.67,2.29]},
+{n:"Transparent Waterproof Plaster",c:"Wound Dressing",code:"721352613143",p:"RM2.50",pg:27,cc:"#1b3a5c",pos:[2,17,26.67,2.29]},
+{n:"Cartoon Waterproof Plaster",c:"Wound Dressing",code:"721352613167",p:"RM2.50",pg:27,cc:"#1b3a5c",pos:[26,17,26.67,2.29]},
+{n:"Hydrocolloid Wound Dressing (Border)",c:"Wound Dressing",code:"606582183744",p:"RM89.00/box",pg:27,cc:"#1b3a5c",pos:[2,47,26.67,2.29]},
+{n:"Hydrocolloid Wound Dressing (Ultra Thin)",c:"Wound Dressing",code:"606582183720",p:"RM65.00/box",pg:27,cc:"#1b3a5c",pos:[26,47,26.67,2.29]},
+{n:"Destavell Desloratadine 5gm",c:"Wound Dressing",code:"8993430177362",p:"RM19.90",pg:27,cc:"#1b3a5c",pos:[2,78,26.67,2.29]},
+{n:"Ecotest 6-in-1 Meter",c:"Electronic",code:"6952804830083",p:"RM134.90",pg:28,cc:"#e87722",pos:[2,16,26.67,2.29]},
+{n:"Blood Glucose GDH Test Strips 25pcs",c:"Electronic",code:"6952804829957",p:"RM30.00",pg:28,cc:"#e87722",pos:[24,16,26.67,2.29]},
+{n:"Uric Acid Test Strips 25pcs",c:"Electronic",code:"6952804829971",p:"RM35.00",pg:28,cc:"#e87722",pos:[48,16,26.67,2.29]},
+{n:"Triglyceride Test Strips 10pcs",c:"Electronic",code:"6952804830076",p:"RM120.00",pg:28,cc:"#e87722",pos:[72,16,26.67,2.29]},
+{n:"Blood B-Ketone Test Strips 10pcs",c:"Electronic",code:"6952804830038",p:"RM27.00",pg:28,cc:"#e87722",pos:[2,44,26.67,2.29]},
+{n:"Total Cholesterol Test Strips 10pcs",c:"Electronic",code:"6952804830069",p:"RM120.00",pg:28,cc:"#e87722",pos:[24,44,26.67,2.29]},
+{n:"Hemoglobin Test Strips 10pcs",c:"Electronic",code:"6952804830052",p:"RM30.00",pg:28,cc:"#e87722",pos:[48,44,26.67,2.29]},
+{n:"Ecotest 3-in-1 Meter",c:"Electronic",code:"6952804818746",p:"RM99.90",pg:28,cc:"#e87722",pos:[72,44,26.67,2.29]},
+{n:"Blood Lancet Universal 30G 100pcs",c:"Electronic",code:"602772349150",p:"RM10.00",pg:28,cc:"#e87722",pos:[2,71,26.67,2.29]},
+{n:"Alcohol Swab 6CM X 3CM",c:"Electronic",code:"721352613303",p:"RM4.90",pg:28,cc:"#e87722",pos:[24,71,26.67,2.29]},
+{n:"AirSense 10 Series",c:"Electronic",code:"",p:"RM6,500.00",pg:29,cc:"#e87722",pos:[2,20,26.67,2.29]},
+{n:"AirStart 10",c:"Electronic",code:"",p:"RM5,800.00",pg:29,cc:"#e87722",pos:[26,20,26.67,2.29]},
+{n:"AirMini",c:"Electronic",code:"",p:"RM5,500.00",pg:29,cc:"#e87722",pos:[55,20,26.67,2.29]},
+{n:"Analogue Hearing Aids (KV-601)",c:"Electronic",code:"606582185670",p:"RM94.90",pg:29,cc:"#e87722",pos:[2,58,26.67,2.29]},
+{n:"Digital Hearing Aids (KV-301A)",c:"Electronic",code:"606582185687",p:"RM235.90",pg:29,cc:"#e87722",pos:[26,58,26.67,2.29]},
+{n:"Spirometer 3-Ball / 1 Ball",c:"Electronic",code:"",p:"RM19.90",pg:29,cc:"#e87722",pos:[55,58,26.67,2.29]},
+{n:"Oxygen Concentrator 5L",c:"Electronic",code:"602772348535",p:"RM2,500.00",pg:30,cc:"#e87722",pos:[2,22,26.67,2.29]},
+{n:"Portable Oxygen Concentrator",c:"Electronic",code:"606582186851",p:"RM4,600",pg:30,cc:"#e87722",pos:[2,66,26.67,2.29]},
+{n:"Oxygen Concentrator 10LPM",c:"Electronic",code:"606582189654",p:"RM4,450",pg:30,cc:"#e87722",pos:[30,66,26.67,2.29]},
+{n:"Nasal Cannula",c:"Electronic",code:"606582183869",p:"RM2.90",pg:30,cc:"#e87722",pos:[30,29,26.67,2.29]},
+{n:"Humidifier Bottle",c:"Electronic",code:"",p:"RM18.90",pg:30,cc:"#e87722",pos:[55,10,26.67,2.29]},
+{n:"Filter Cartridge",c:"Electronic",code:"",p:"RM29.90",pg:30,cc:"#e87722",pos:[30,14,26.67,2.29]},
+{n:"Accusure Electronic Scale",c:"Electronic",code:"",p:"RM68.00",pg:31,cc:"#e87722",pos:[2,15,26.67,2.29]},
+{n:"12-in-1 Body Fat Scale",c:"Electronic",code:"",p:"RM99.00",pg:31,cc:"#e87722",pos:[24,15,26.67,2.29]},
+{n:"Dual Mode Infrared Thermometer",c:"Electronic",code:"",p:"RM99.00",pg:31,cc:"#e87722",pos:[48,15,26.67,2.29]},
+{n:"Digital Thermometer",c:"Electronic",code:"",p:"RM19.90",pg:31,cc:"#e87722",pos:[72,15,26.67,2.29]},
+{n:"Fingertip Pulse Oximeter",c:"Electronic",code:"",p:"RM79.00",pg:31,cc:"#e87722",pos:[2,43,26.67,2.29]},
+{n:"Evin Compressor Nebuliser",c:"Electronic",code:"602772348221",p:"RM149.90",pg:31,cc:"#e87722",pos:[24,43,26.67,2.29]},
+{n:"Mesh Nebuliser",c:"Electronic",code:"606582188886",p:"RM99.00",pg:31,cc:"#e87722",pos:[48,43,26.67,2.29]},
+{n:"Air-Chamber Air-View",c:"Electronic",code:"",p:"RM29.90",pg:31,cc:"#e87722",pos:[72,43,26.67,2.29]},
+{n:"Blood Pressure Monitor",c:"Electronic",code:"753275121542",p:"RM129.00",pg:31,cc:"#e87722",pos:[72,76,26.67,2.29]},
+{n:"Hypromellose Ophthalmic Solution 0.3% 10ML",c:"Eyes Care",code:"",p:"RM6.90",pg:32,cc:"#c5a028",pos:[2,19,26.67,2.29]},
+{n:"Sodium Hyaluronate Eyes Drops 0.2% 10ML",c:"Eyes Care",code:"",p:"RM16.90",pg:32,cc:"#c5a028",pos:[26,19,26.67,2.29]},
+{n:"Blueberry & HA Eye Drops (15 Vials)",c:"Eyes Care",code:"606582190865",p:"RM54.90",pg:32,cc:"#c5a028",pos:[50,19,26.67,2.29]},
+{n:"Clear Sight Eye Wash 100ML",c:"Eyes Care",code:"602772348641",p:"RM24.90",pg:32,cc:"#c5a028",pos:[73,19,26.67,2.29]},
+{n:"Lubricating and Rewetting Drop 15ML",c:"Eyes Care",code:"606582188831",p:"RM16.90",pg:32,cc:"#c5a028",pos:[2,56,26.67,2.29]},
+{n:"Pink Multipurpose Hydrating Solution 100ML",c:"Eyes Care",code:"4719960126465",p:"RM13.90",pg:32,cc:"#c5a028",pos:[26,56,26.67,2.29]},
+{n:"Evin Aloe Vera Gel HA Eye Drop 10ML",c:"Eyes Care",code:"606582190858",p:"RM42.90",pg:32,cc:"#c5a028",pos:[73,56,26.67,2.29]},
+{n:"Isolation Gown PP (10pcs)",c:"DialyGuard",code:"606582190872",p:"RM23.90",pg:33,cc:"#1b3a5c",pos:[2,26,26.67,2.29]},
+{n:"Isolation Gown CPE (100pcs)",c:"DialyGuard",code:"606582190889",p:"RM239.00",pg:33,cc:"#1b3a5c",pos:[26,26,26.67,2.29]},
+{n:"Surgical Gown",c:"DialyGuard",code:"606582190896",p:"RM19.90/set",pg:33,cc:"#1b3a5c",pos:[55,26,26.67,2.29]},
+{n:"Disposable A.V Fistula Needle",c:"DialyGuard",code:"",p:"RM2.50",pg:33,cc:"#1b3a5c",pos:[2,60,26.67,2.29]},
+{n:"Disposable High Flux Haemodialyser",c:"DialyGuard",code:"",p:"RM49.90",pg:33,cc:"#1b3a5c",pos:[26,60,26.67,2.29]},
+{n:"Disposable Blood Lines",c:"DialyGuard",code:"6938634488977",p:"RM16.90",pg:33,cc:"#1b3a5c",pos:[55,60,26.67,2.29]},
+{n:"Face Mask",c:"Oral Care",code:"606582190902",p:"RM9.90",pg:34,cc:"#e88b8b",pos:[2,20,26.67,2.29]},
+{n:"Dental Saliva Ejector",c:"Oral Care",code:"606582190933",p:"RM8.50",pg:34,cc:"#e88b8b",pos:[26,20,26.67,2.29]},
+{n:"Paper Cups",c:"Oral Care",code:"606582190940",p:"RM6.50",pg:34,cc:"#e88b8b",pos:[55,20,26.67,2.29]},
+{n:"Dental Bibs",c:"Oral Care",code:"606582190025",p:"RM79.00",pg:34,cc:"#e88b8b",pos:[2,60,26.67,2.29]},
+{n:"Examination Gloves Latex",c:"Oral Care",code:"",p:"RM18.90",pg:34,cc:"#e88b8b",pos:[26,60,26.67,2.29]},
+{n:"Examination Gloves Nitrile",c:"Oral Care",code:"",p:"RM18.90",pg:34,cc:"#e88b8b",pos:[55,60,26.67,2.29]},
+{n:"Ultradent Adult Toothbrush",c:"Oral Care",code:"606582190179",p:"RM8.50",pg:35,cc:"#e88b8b",pos:[2,21,26.67,2.29]},
+{n:"Sonic Toothbrush",c:"Oral Care",code:"",p:"RM28.90",pg:35,cc:"#e88b8b",pos:[26,21,26.67,2.29]},
+{n:"Toothbrush Orthodontic",c:"Oral Care",code:"602772348696",p:"RM8.50",pg:35,cc:"#e88b8b",pos:[55,21,26.67,2.29]},
+{n:"Kids Toothbrush (Training)",c:"Oral Care",code:"606582190162",p:"RM8.50",pg:35,cc:"#e88b8b",pos:[2,56,26.67,2.29]},
+{n:"Baby Toothbrush",c:"Oral Care",code:"606582190155",p:"RM8.50",pg:35,cc:"#e88b8b",pos:[26,56,26.67,2.29]},
+{n:"Thymol Antiseptic Mouthwash 110ML",c:"Oral Care",code:"606582185830",p:"RM8.90",pg:35,cc:"#e88b8b",pos:[55,56,26.67,2.29]},
+{n:"I-Shaped Interdental Brush",c:"Oral Care",code:"",p:"RM9.90",pg:36,cc:"#e88b8b",pos:[2,18,26.67,2.29]},
+{n:"L-Shaped Interdental Brush",c:"Oral Care",code:"",p:"RM7.90",pg:36,cc:"#e88b8b",pos:[26,18,26.67,2.29]},
+{n:"Brush Picks",c:"Oral Care",code:"",p:"RM9.90",pg:36,cc:"#e88b8b",pos:[55,18,26.67,2.29]},
+{n:"Mint Dental Floss 50m",c:"Oral Care",code:"",p:"RM7.50",pg:36,cc:"#e88b8b",pos:[2,48,26.67,2.29]},
+{n:"Dental Floss Pick 50pcs",c:"Oral Care",code:"",p:"RM4.90",pg:36,cc:"#e88b8b",pos:[26,48,26.67,2.29]},
+{n:"Eco Floss Picks 50pcs",c:"Oral Care",code:"",p:"RM5.90",pg:36,cc:"#e88b8b",pos:[55,48,26.67,2.29]},
+{n:"Orthodontic Floss Picks 50pcs",c:"Oral Care",code:"606582188510",p:"RM4.90",pg:36,cc:"#e88b8b",pos:[2,76,26.67,2.29]},
+{n:"Two Sided Tongue Cleaner",c:"Oral Care",code:"",p:"RM4.90",pg:36,cc:"#e88b8b",pos:[26,76,26.67,2.29]},
+{n:"Compression Stocking Knee High Class 1",c:"Limb Series",code:"",p:"RM59.90",pg:37,cc:"#7ab8d9",pos:[3,38,26.67,2.29]},
+{n:"Compression Stocking Thigh High Class 1",c:"Limb Series",code:"",p:"RM79.00",pg:37,cc:"#7ab8d9",pos:[3,77,26.67,2.29]},
+{n:"Anti-Embolism Stocking",c:"Limb Series",code:"",p:"RM79.00",pg:38,cc:"#7ab8d9",pos:[3,27,26.67,2.29]},
+{n:"Silicone Heel Cups",c:"Limb Series",code:"",p:"RM35.00",pg:38,cc:"#7ab8d9",pos:[3,57,26.67,2.29]},
+{n:"Orthotic Insoles",c:"Limb Series",code:"",p:"RM68.00",pg:38,cc:"#7ab8d9",pos:[3,91,26.67,2.29]},
+{n:"Advanced Adjustable Knee Brace",c:"Limb Series",code:"665762575468",p:"RM89.90",pg:39,cc:"#7ab8d9",pos:[4,29,26.67,2.29]},
+{n:"Advanced Adjustable Elbow Brace",c:"Limb Series",code:"665752575475",p:"RM59.90",pg:39,cc:"#7ab8d9",pos:[44,29,26.67,2.29]},
+{n:"Advanced Adjustable Wrist Brace",c:"Limb Series",code:"665752575574",p:"RM24.90",pg:39,cc:"#7ab8d9",pos:[4,63,26.67,2.29]},
+{n:"Advanced Adjustable Ankle Brace",c:"Limb Series",code:"0741792604860",p:"RM55.90",pg:39,cc:"#7ab8d9",pos:[37,63,26.67,2.29]},
+{n:"Everyday Knee Support (Beige)",c:"Limb Series",code:"",p:"RM22.90",pg:40,cc:"#7ab8d9",pos:[2,15,26.67,2.29]},
+{n:"Everyday Knee Support (Black)",c:"Limb Series",code:"",p:"RM22.90",pg:40,cc:"#7ab8d9",pos:[26,15,26.67,2.29]},
+{n:"Compression Knee Support",c:"Limb Series",code:"",p:"RM19.90",pg:40,cc:"#7ab8d9",pos:[55,15,26.67,2.29]},
+{n:"Osteoarthritis Knee Support",c:"Limb Series",code:"",p:"RM29.90",pg:40,cc:"#7ab8d9",pos:[2,48,26.67,2.29]},
+{n:"Everyday Ankle Support (Beige)",c:"Limb Series",code:"",p:"RM22.90",pg:40,cc:"#7ab8d9",pos:[26,48,26.67,2.29]},
+{n:"Everyday Ankle Support (Black)",c:"Limb Series",code:"",p:"RM22.90",pg:40,cc:"#7ab8d9",pos:[55,48,26.67,2.29]},
+{n:"Everyday Wrist Support",c:"Limb Series",code:"",p:"RM22.90",pg:40,cc:"#7ab8d9",pos:[2,80,26.67,2.29]},
+{n:"Abdominal Binder",c:"Limb Series",code:"",p:"RM39.00",pg:41,cc:"#7ab8d9",pos:[2,20,26.67,2.29]},
+{n:"Back Brace",c:"Limb Series",code:"",p:"RM95.00",pg:41,cc:"#7ab8d9",pos:[26,20,26.67,2.29]},
+{n:"Lumbosacral Support",c:"Limb Series",code:"",p:"RM199.00",pg:41,cc:"#7ab8d9",pos:[55,20,26.67,2.29]},
+{n:"Maternity Belt",c:"Limb Series",code:"0741792604853",p:"RM39.00",pg:41,cc:"#7ab8d9",pos:[2,57,26.67,2.29]},
+{n:"Soft Cervical Collar",c:"Limb Series",code:"",p:"RM33.00",pg:41,cc:"#7ab8d9",pos:[26,57,26.67,2.29]},
+{n:"Back Brace Adjustable Easy Pull Mesh",c:"Limb Series",code:"",p:"RM179.90",pg:41,cc:"#7ab8d9",pos:[55,57,26.67,2.29]},
+{n:"Mesh Arm Sling with Foam Pad",c:"Limb Series",code:"",p:"RM21.90",pg:42,cc:"#7ab8d9",pos:[4,25,26.67,2.29]},
+{n:"Cloth Arm Sling",c:"Limb Series",code:"",p:"RM21.90",pg:42,cc:"#7ab8d9",pos:[44,25,26.67,2.29]},
+{n:"Child Arm Sling",c:"Limb Series",code:"",p:"RM19.00",pg:42,cc:"#7ab8d9",pos:[4,63,26.67,2.29]},
+{n:"Adjustable Shoulder Support",c:"Limb Series",code:"606582184390",p:"RM54.90",pg:42,cc:"#7ab8d9",pos:[37,63,26.67,2.29]},
+{n:"Ice & Hot Bag (S/M/L)",c:"Patch/Cold&Hot",code:"",p:"RM15.50-19.90",pg:43,cc:"#3b5998",pos:[2,27,26.67,2.29]},
+{n:"Cold Hot Pack (300g/500g)",c:"Patch/Cold&Hot",code:"",p:"RM14.50/22.50",pg:43,cc:"#3b5998",pos:[2,55,26.67,2.29]},
+{n:"Hot Water Bag 2L",c:"Patch/Cold&Hot",code:"",p:"RM9.70",pg:43,cc:"#3b5998",pos:[2,87,26.67,2.29]},
+{n:"Fever Cooling Patch 12pcs",c:"Patch/Cold&Hot",code:"",p:"RM12.00",pg:44,cc:"#3b5998",pos:[4,23,26.67,2.29]},
+{n:"Cooling Relief Ice Gel Bandage",c:"Patch/Cold&Hot",code:"",p:"RM19.90",pg:44,cc:"#3b5998",pos:[37,23,26.67,2.29]},
+{n:"Pain Relief Cold Patch",c:"Patch/Cold&Hot",code:"",p:"RM15.90",pg:44,cc:"#3b5998",pos:[4,60,26.67,2.29]},
+{n:"Far Infrared Pain Relief Hot Patch",c:"Patch/Cold&Hot",code:"606582183355",p:"RM15.90",pg:44,cc:"#3b5998",pos:[37,60,26.67,2.29]},
+{n:"Bath Wipes Showerless (10 wipes)",c:"Patch/Cold&Hot",code:"",p:"RM9.90",pg:45,cc:"#3b5998",pos:[3,25,26.67,2.29]},
+{n:"Aloe Vera Wet Wipes (40 wipes)",c:"Patch/Cold&Hot",code:"",p:"RM7.90",pg:45,cc:"#3b5998",pos:[3,58,26.67,2.29]},
+{n:"Aloe Vera Wet Wipes Travel Pack (10x3)",c:"Patch/Cold&Hot",code:"",p:"RM1.00",pg:45,cc:"#3b5998",pos:[3,89,26.67,2.29]},
+{n:"Evin Pregnancy Test Cassette (40pcs/box)",c:"Pregnancy Test",code:"",p:"RM196/box",pg:46,cc:"#3b5998",pos:[3,28,26.67,2.29]},
+{n:"Evin Pregnancy Test Midstream (1 PC)",c:"Pregnancy Test",code:"",p:"RM7.90",pg:46,cc:"#3b5998",pos:[3,55,26.67,2.29]},
+{n:"Evin Digital HCG Weekly Pregnancy Test",c:"Pregnancy Test",code:"",p:"RM29.90",pg:46,cc:"#3b5998",pos:[3,86,26.67,2.29]},
+{n:"Sinus Rinse Refill Packets 30S",c:"Baby & Mother",code:"753275121856",p:"RM20.90",pg:47,cc:"#5bc5c2",pos:[2,24,26.67,2.29]},
+{n:"Sinus Rinse Starter Kits 10S",c:"Baby & Mother",code:"753275121849",p:"RM24.90",pg:47,cc:"#5bc5c2",pos:[26,24,26.67,2.29]},
+{n:"Nasal Aspirator",c:"Baby & Mother",code:"651973814844",p:"RM21.90",pg:47,cc:"#5bc5c2",pos:[55,24,26.67,2.29]},
+{n:"Electric Nasal Aspirator",c:"Baby & Mother",code:"606582190087",p:"RM99.90",pg:47,cc:"#5bc5c2",pos:[3,73,26.67,2.29]},
+{n:"Hypertonic Nasal Spray 50ML",c:"Baby & Mother",code:"608011924560",p:"RM24.90",pg:48,cc:"#5bc5c2",pos:[2,24,26.67,2.29]},
+{n:"Hypertonic Nasal Spray 100ML",c:"Baby & Mother",code:"606582190513",p:"RM29.90",pg:48,cc:"#5bc5c2",pos:[2,24,26.67,2.29]},
+{n:"Isotonic Nasal Spray 50ML",c:"Baby & Mother",code:"608011924553",p:"RM19.90",pg:48,cc:"#5bc5c2",pos:[26,24,26.67,2.29]},
+{n:"Isotonic Nasal Spray 100ML",c:"Baby & Mother",code:"606582185861",p:"RM24.90",pg:48,cc:"#5bc5c2",pos:[26,24,26.67,2.29]},
+{n:"Baby Isotonic Nasal Spray 85ML",c:"Baby & Mother",code:"606582185243",p:"RM79.90",pg:48,cc:"#5bc5c2",pos:[2,66,26.67,2.29]},
+{n:"Tulip Manual Breastpump",c:"Baby & Mother",code:"",p:"RM49.00",pg:49,cc:"#5bc5c2",pos:[2,19,26.67,2.29]},
+{n:"Sakura Manual Breastpump",c:"Baby & Mother",code:"",p:"RM89.00",pg:49,cc:"#5bc5c2",pos:[26,19,26.67,2.29]},
+{n:"Begonia Manual Breast Pump",c:"Baby & Mother",code:"",p:"RM69.00",pg:49,cc:"#5bc5c2",pos:[55,19,26.67,2.29]},
+{n:"Daisy Wearable Electric Breastpump",c:"Baby & Mother",code:"",p:"RM199.00",pg:49,cc:"#5bc5c2",pos:[2,58,26.67,2.29]},
+{n:"Primrose Double Electric Breastpump",c:"Baby & Mother",code:"",p:"RM199.00",pg:49,cc:"#5bc5c2",pos:[26,58,26.67,2.29]},
+{n:"Kids Cotton Buds Container 100pcs",c:"Baby & Mother",code:"",p:"RM4.90",pg:50,cc:"#5bc5c2",pos:[2,19,26.67,2.29]},
+{n:"Adult Cotton Buds 80pcs/bag 3 bags",c:"Baby & Mother",code:"",p:"RM3.00",pg:50,cc:"#5bc5c2",pos:[26,19,26.67,2.29]},
+{n:"Cotton Balls 100pcs/bag 2 bags",c:"Baby & Mother",code:"",p:"RM6.90",pg:50,cc:"#5bc5c2",pos:[55,19,26.67,2.29]},
+{n:"Kids Cotton Buds Bag 100pcs",c:"Baby & Mother",code:"",p:"RM3.90",pg:50,cc:"#5bc5c2",pos:[2,57,26.67,2.29]},
+{n:"Facial Cotton 100pcs",c:"Baby & Mother",code:"",p:"RM5.50",pg:50,cc:"#5bc5c2",pos:[26,57,26.67,2.29]},
+{n:"Cotton Wool 300g",c:"Baby & Mother",code:"",p:"RM8.50",pg:50,cc:"#5bc5c2",pos:[55,57,26.67,2.29]},
+{n:"Breast Milk Storage Bags 8oz/240ML",c:"Baby & Mother",code:"",p:"RM14.50",pg:51,cc:"#5bc5c2",pos:[2,19,26.67,2.29]},
+{n:"Breast Milk Storage Bags 5oz/150ML",c:"Baby & Mother",code:"",p:"RM11.90",pg:51,cc:"#5bc5c2",pos:[26,19,26.67,2.29]},
+{n:"Breast Milk Storage Bags 3.5oz/100ML",c:"Baby & Mother",code:"",p:"RM9.90",pg:51,cc:"#5bc5c2",pos:[55,19,26.67,2.29]},
+{n:"Disposable Breastpad 40pcs",c:"Baby & Mother",code:"",p:"RM17.90",pg:51,cc:"#5bc5c2",pos:[2,57,26.67,2.29]},
+{n:"Silicone Nipple Shield",c:"Baby & Mother",code:"",p:"RM11.50",pg:51,cc:"#5bc5c2",pos:[26,57,26.67,2.29]},
+{n:"PPSU Baby Bottle Premium 240ML",c:"Baby & Mother",code:"",p:"RM29.90",pg:52,cc:"#5bc5c2",pos:[2,19,26.67,2.29]},
+{n:"Wide Neck Short 130ML",c:"Baby & Mother",code:"",p:"RM10.90",pg:52,cc:"#5bc5c2",pos:[26,19,26.67,2.29]},
+{n:"Wide Neck Tall 300ML",c:"Baby & Mother",code:"",p:"RM11.90",pg:52,cc:"#5bc5c2",pos:[55,19,26.67,2.29]},
+{n:"Cute Baby Bottle 280ML",c:"Baby & Mother",code:"",p:"RM19.90",pg:52,cc:"#5bc5c2",pos:[2,57,26.67,2.29]},
+{n:"Transitional Sippy Cup 300ML",c:"Baby & Mother",code:"",p:"RM19.90",pg:52,cc:"#5bc5c2",pos:[26,57,26.67,2.29]},
+{n:"Baby Milk Storage Bottle 300ML",c:"Baby & Mother",code:"",p:"RM5.90",pg:52,cc:"#5bc5c2",pos:[55,57,26.67,2.29]},
+{n:"2pcs Fiore Teats / S",c:"Baby & Mother",code:"",p:"RM9.90",pg:54,cc:"#5bc5c2",pos:[2,27,26.67,2.29]},
+{n:"2pcs Fiore Teats / M",c:"Baby & Mother",code:"",p:"RM9.90",pg:54,cc:"#5bc5c2",pos:[37,27,26.67,2.29]},
+{n:"2pcs Fiore Teats / L",c:"Baby & Mother",code:"",p:"RM9.90",pg:54,cc:"#5bc5c2",pos:[2,63,26.67,2.29]},
+{n:"2pcs Fiore Teats / XL",c:"Baby & Mother",code:"",p:"RM9.90",pg:54,cc:"#5bc5c2",pos:[37,63,26.67,2.29]},
+{n:"Silicone Finger Baby Brush",c:"Baby & Mother",code:"",p:"RM6.90",pg:55,cc:"#5bc5c2",pos:[2,16,26.67,2.29]},
+{n:"Silicone Pacifier Oblate",c:"Baby & Mother",code:"",p:"RM5.90",pg:55,cc:"#5bc5c2",pos:[26,16,26.67,2.29]},
+{n:"Silicone Pacifier Normal",c:"Baby & Mother",code:"",p:"RM5.50",pg:55,cc:"#5bc5c2",pos:[55,16,26.67,2.29]},
+{n:"Mosquito Repellent Patch 12pcs",c:"Baby & Mother",code:"721352613907",p:"RM6.90",pg:55,cc:"#5bc5c2",pos:[2,46,26.67,2.29]},
+{n:"Mosquito Spray Baby Friendly 100ML",c:"Baby & Mother",code:"602772350149",p:"RM13.90",pg:55,cc:"#5bc5c2",pos:[26,46,26.67,2.29]},
+{n:"Sun Care Water Resistant",c:"Baby & Mother",code:"",p:"RM49.00",pg:55,cc:"#5bc5c2",pos:[55,46,26.67,2.29]},
+{n:"Baby Diapers Lightweight (S)",c:"Baby & Mother",code:"606582186028",p:"RM28.90",pg:55,cc:"#5bc5c2",pos:[18,93,26.67,2.29]},
+{n:"Baby Diapers Lightweight (M)",c:"Baby & Mother",code:"606582186035",p:"RM29.90",pg:55,cc:"#5bc5c2",pos:[18,93,26.67,2.29]},
+{n:"Baby Diapers Lightweight (L)",c:"Baby & Mother",code:"606582186042",p:"RM31.90",pg:55,cc:"#5bc5c2",pos:[18,93,26.67,2.29]},
+{n:"Baby Diapers Lightweight (XL)",c:"Baby & Mother",code:"606582186059",p:"RM32.90",pg:55,cc:"#5bc5c2",pos:[18,93,26.67,2.29]},
+{n:"Eye Patch 1 PC",c:"Daily Care",code:"",p:"RM9.90",pg:56,cc:"#8b6bae",pos:[2,19,26.67,2.29]},
+{n:"Adhesive Eye Patch Kids",c:"Daily Care",code:"606582184314",p:"RM5.00",pg:56,cc:"#8b6bae",pos:[26,19,26.67,2.29]},
+{n:"Adhesive Eye Patch Adults",c:"Daily Care",code:"606582184345",p:"RM10.90",pg:56,cc:"#8b6bae",pos:[55,19,26.67,2.29]},
+{n:"Ear Plugs 2 Pairs",c:"Daily Care",code:"",p:"RM7.90",pg:56,cc:"#8b6bae",pos:[2,58,26.67,2.29]},
+{n:"Swimming Ear Plugs 1 Pair",c:"Daily Care",code:"",p:"RM9.90",pg:56,cc:"#8b6bae",pos:[26,58,26.67,2.29]},
+{n:"Pill Cutter & Crusher",c:"Pill Compartment",code:"",p:"RM9.90",pg:57,cc:"#8b6bae",pos:[2,18,26.67,2.29]},
+{n:"Pill Cutter with Lock",c:"Pill Compartment",code:"",p:"RM10.90",pg:57,cc:"#8b6bae",pos:[26,18,26.67,2.29]},
+{n:"Pill Cutter Deluxe",c:"Pill Compartment",code:"",p:"RM11.90",pg:57,cc:"#8b6bae",pos:[55,18,26.67,2.29]},
+{n:"Pill Cutter Anti-Slip Grip",c:"Pill Compartment",code:"",p:"RM10.90",pg:57,cc:"#8b6bae",pos:[2,57,26.67,2.29]},
+{n:"Pill Cutter",c:"Pill Compartment",code:"",p:"RM9.90",pg:57,cc:"#8b6bae",pos:[26,57,26.67,2.29]},
+{n:"Pill Cutter Soft Silicone Premium Blade",c:"Pill Compartment",code:"",p:"RM11.90",pg:57,cc:"#8b6bae",pos:[55,57,26.67,2.29]},
+{n:"Day and Night Pill Planner",c:"Pill Compartment",code:"753275121627",p:"RM4.90",pg:58,cc:"#8b6bae",pos:[2,18,26.67,2.29]},
+{n:"Detachable Pill Planner 14 Compartment",c:"Pill Compartment",code:"",p:"RM11.90",pg:58,cc:"#8b6bae",pos:[26,18,26.67,2.29]},
+{n:"Weekly Pill Planner 21 Compartment",c:"Pill Compartment",code:"",p:"RM12.90",pg:58,cc:"#8b6bae",pos:[55,18,26.67,2.29]},
+{n:"Seven Day Pill Planner",c:"Pill Compartment",code:"",p:"RM5.50",pg:58,cc:"#8b6bae",pos:[2,55,26.67,2.29]},
+{n:"Daily Pill Planner 4 Compartment",c:"Pill Compartment",code:"",p:"RM5.00",pg:58,cc:"#8b6bae",pos:[26,55,26.67,2.29]},
+{n:"Pill Planner 8 Compartment",c:"Pill Compartment",code:"",p:"RM7.90",pg:58,cc:"#8b6bae",pos:[55,55,26.67,2.29]},
+{n:"Excell AA Battery 4pcs",c:"Batteries",code:"6930311267257",p:"RM8.50",pg:59,cc:"#333",pos:[3,36,26.67,2.29]},
+{n:"Excell AAA Battery 4pcs",c:"Batteries",code:"6930311267318",p:"RM7.90",pg:59,cc:"#333",pos:[26,36,26.67,2.29]},
+{n:"Lithium Button Cell CR2032 5pcs",c:"Batteries",code:"6930311267783",p:"RM9.90",pg:59,cc:"#333",pos:[55,36,26.67,2.29]},
+{n:"Nail Clipper Small with File",c:"Beauty",code:"602772349648",p:"RM108",pg:60,cc:"#f5a0b5",pos:[1,19,26.67,2.29]},
+{n:"Nail Clipper Large",c:"Beauty",code:"602772349624",p:"RM58.90",pg:60,cc:"#f5a0b5",pos:[48,19,26.67,2.29]},
+{n:"Stainless Steel Tongue Scrapper 2pcs",c:"Beauty",code:"602772349716",p:"RM4.90",pg:60,cc:"#f5a0b5",pos:[1,34,26.67,2.29]},
+{n:"Plastic Tongue Scrapper 2pcs",c:"Beauty",code:"602772349662",p:"RM2.90",pg:60,cc:"#f5a0b5",pos:[48,34,26.67,2.29]},
+{n:"Stainless Steel Ear Digger 2pcs",c:"Beauty",code:"602772350118",p:"RM3.90",pg:60,cc:"#f5a0b5",pos:[1,49,26.67,2.29]},
+{n:"Plastic Ear Digger with LED Light 1pc",c:"Beauty",code:"602772349693",p:"RM4.90",pg:60,cc:"#f5a0b5",pos:[48,49,26.67,2.29]},
+{n:"Wooden Ear Digger 2pcs",c:"Beauty",code:"602772349709",p:"RM2.90",pg:60,cc:"#f5a0b5",pos:[1,63,26.67,2.29]},
+{n:"Facial Cleansing Sponge Round 1pc",c:"Beauty",code:"602772349778",p:"RM6.00",pg:60,cc:"#f5a0b5",pos:[48,63,26.67,2.29]},
+{n:"Facial Cleansing Sponge Oval 1pc",c:"Beauty",code:"602772349785",p:"RM6.00",pg:60,cc:"#f5a0b5",pos:[1,80,26.67,2.29]},
+{n:"Make Up Sponge Round 1pc",c:"Beauty",code:"602772349792",p:"RM4.90",pg:60,cc:"#f5a0b5",pos:[48,80,26.67,2.29]},
+{n:"Eyebrow Tweezer S 1pc",c:"Beauty",code:"602772349723",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[1,17,26.67,2.29]},
+{n:"Slant Tip Eyebrow Tweezer 1pc",c:"Beauty",code:"602772349730",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[48,17,26.67,2.29]},
+{n:"Flat Tip Eyebrow Tweezer 1pc",c:"Beauty",code:"602772349747",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[1,32.5,26.67,2.29]},
+{n:"Eyebrow Trimmer 3pc",c:"Beauty",code:"602772349891",p:"RM8.90",pg:61,cc:"#f5a0b5",pos:[48,32.5,26.67,2.29]},
+{n:"Pimple Remover Hook End 1pc",c:"Beauty",code:"602772349761",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[1,47.5,26.67,2.29]},
+{n:"Pimple Remover Sharp End 1pc",c:"Beauty",code:"602772349754",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[48,47.5,26.67,2.29]},
+{n:"Stainless Steel Scissors 1pc",c:"Beauty",code:"602772349679",p:"RM8.50",pg:61,cc:"#f5a0b5",pos:[1,62.5,26.67,2.29]},
+{n:"Stainless Steel Nose Hair Scissors 1pc",c:"Beauty",code:"602772349686",p:"RM7.90",pg:61,cc:"#f5a0b5",pos:[48,62.5,26.67,2.29]},
+{n:"Safety Pin 20pcs",c:"Beauty",code:"602772349808",p:"RM1.90",pg:61,cc:"#f5a0b5",pos:[1,78.5,26.67,2.29]},
+{n:"Colourful Baby Safety Pin 3pcs",c:"Beauty",code:"602772349815",p:"RM4.90",pg:61,cc:"#f5a0b5",pos:[48,78.5,26.67,2.29]},
+{n:"Shower Cap 1pc",c:"Beauty",code:"602772349617",p:"RM6.50",pg:62,cc:"#f5a0b5",pos:[1,16,26.67,2.29]},
+{n:"Thick Rubber Band Black 3pcs",c:"Beauty",code:"602772349907",p:"RM2.10",pg:62,cc:"#f5a0b5",pos:[48,16,26.67,2.29]},
+{n:"Lice Comb 1pc",c:"Beauty",code:"602772349914",p:"RM2.90",pg:62,cc:"#f5a0b5",pos:[1,30.5,26.67,2.29]},
+{n:"Plastic Comb 1pc",c:"Beauty",code:"602772349921",p:"RM3.50",pg:62,cc:"#f5a0b5",pos:[48,30.5,26.67,2.29]},
+{n:"Biodegradable Comb 1pc",c:"Beauty",code:"602772349938",p:"RM3.50",pg:62,cc:"#f5a0b5",pos:[1,46.5,26.67,2.29]},
+{n:"Hair Dye Brush",c:"Beauty",code:"602772349945",p:"RM2.90",pg:62,cc:"#f5a0b5",pos:[48,46.5,26.67,2.29]},
+{n:"Sharp End Nail File 1pc",c:"Beauty",code:"602772349969",p:"RM2.90",pg:62,cc:"#f5a0b5",pos:[1,62,26.67,2.29]},
+{n:"Nail File 2pcs",c:"Beauty",code:"602772349976",p:"RM2.50",pg:62,cc:"#f5a0b5",pos:[48,62,26.67,2.29]},
+{n:"Foot Callus Remover with File 1pc",c:"Beauty",code:"602772349983",p:"RM6.90",pg:62,cc:"#f5a0b5",pos:[1,78.5,26.67,2.29]},
+{n:"Foot Pumic Stone 1pc",c:"Beauty",code:"602772349952",p:"RM5.90",pg:62,cc:"#f5a0b5",pos:[48,78.5,26.67,2.29]},
+{n:"Rain Poncho 1pc",c:"Beauty",code:"602772349990",p:"RM4.90",pg:63,cc:"#f5a0b5",pos:[1,17,26.67,2.29]},
+{n:"Shower Ball 1pc",c:"Beauty",code:"602772350002",p:"RM5.90",pg:63,cc:"#f5a0b5",pos:[48,17,26.67,2.29]},
+{n:"Pantyhose Stocking 1 Pair",c:"Beauty",code:"602772350033",p:"RM7.90",pg:63,cc:"#f5a0b5",pos:[1,32.5,26.67,2.29]},
+{n:"Bath Brush 1pc",c:"Beauty",code:"602772350040",p:"RM13.50",pg:63,cc:"#f5a0b5",pos:[48,32.5,26.67,2.29]},
+{n:"Small Container 2pcs",c:"Beauty",code:"602772350019",p:"RM5.90",pg:63,cc:"#f5a0b5",pos:[1,53.5,26.67,2.29]},
+{n:"Empty Tube Container 30ML 1pc",c:"Beauty",code:"602772350026",p:"RM3.90",pg:63,cc:"#f5a0b5",pos:[26,53.5,26.67,2.29]},
+{n:"Empty Spray Bottle 30ml",c:"Beauty",code:"602772350088",p:"RM4.50",pg:63,cc:"#f5a0b5",pos:[1,76,26.67,2.29]},
+{n:"Empty Spray Bottle 50ml",c:"Beauty",code:"602772350095",p:"RM5.90",pg:63,cc:"#f5a0b5",pos:[1,76,26.67,2.29]},
+{n:"Empty Spray Bottle 100ml",c:"Beauty",code:"602772350101",p:"RM6.90",pg:63,cc:"#f5a0b5",pos:[1,76,26.67,2.29]},
+{n:"Empty Pump Bottle 30ml",c:"Beauty",code:"602772350057",p:"RM4.90",pg:63,cc:"#f5a0b5",pos:[37,76,26.67,2.29]},
+{n:"Empty Pump Bottle 50ml",c:"Beauty",code:"602772350064",p:"RM5.90",pg:63,cc:"#f5a0b5",pos:[37,76,26.67,2.29]},
+{n:"Empty Pump Bottle 100ml",c:"Beauty",code:"602772350071",p:"RM6.90",pg:63,cc:"#f5a0b5",pos:[37,76,26.67,2.29]}
 ];
 
 const byPage={};
 products.forEach((p,i)=>{p._i=i;if(!byPage[p.pg])byPage[p.pg]=[];byPage[p.pg].push(p)});
 
 let saved=JSON.parse(localStorage.getItem('evinCustomPrices')||'{}');
-let savedPos={};localStorage.removeItem('evinOverlayPositions');
+let savedPos=JSON.parse(localStorage.getItem('evinOverlayPositions')||'{}');
 let customMode=false,adjustMode=false;
+
+// Helper: build price HTML for a product (inline in HTML pages)
+function priceHTML(p){
+ const sv=saved[p._i]||'';
+ const dp=sv||p.p;
+ const cls=sv?'html-price-overlay price-overlay custom-saved':'html-price-overlay price-overlay';
+ return '<div class="'+cls+'" id="ov-'+p._i+'" data-idx="'+p._i+'" title="'+p.n+'">'+
+  '<span class="po-text">RSP: '+dp+'</span>'+
+  '<input type="text" id="edit-'+p._i+'" value="'+dp+'" data-default="'+p.p+'" data-idx="'+p._i+'">'+
+  '</div>';
+}
+
+// Helper: find product by page and index within that page
+function getP(pg,idx){
+ const pp=byPage[pg];
+ return pp&&pp[idx]?pp[idx]:null;
+}
+
+// Helper: product card HTML
+function card(p,opts){
+ if(!p) return '<div class="product-card"><div class="product-image-placeholder">Product</div></div>';
+ opts=opts||{};
+ const slug=p.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');
+ let h='<div class="'+(opts.cardClass||'product-card')+'">';
+ if(opts.badge) h+='<div class="new-badge">NEW</div>';
+ if(p.code&&!opts.noQR) h+='<div class="product-qr"><img src="qr/'+p.code+'.png" alt="QR" onerror="this.style.display=\'none\'"></div>';
+ h+='<div class="product-image"><img src="products/'+slug+'.jpg" alt="'+p.n+'" onerror="this.outerHTML=\'<div class=product-image-placeholder>'+p.n.replace(/'/g,"&#39;")+'</div>\'"></div>';
+ h+='<div class="product-name">'+p.n+'</div>';
+ if(p.code) h+='<div class="product-code">'+p.code+'</div>';
+ h+=priceHTML(p);
+ if(opts.forText) h+='<div class="product-for">For: '+opts.forText+'</div>';
+ if(opts.features) h+='<ul class="product-features">'+opts.features.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
+ if(opts.specs) h+='<div class="spec-row">'+opts.specs+'</div>';
+ h+='</div>';
+ return h;
+}
+
+// Page header/footer helpers
+function pgHeader(title,rightText){
+ return '<div class="page-header"><div class="superbrands">AWARDED<br>Super<br>brands<br><span style="font-size:6px">MALAYSIA\'S CHOICE</span></div><span class="header-title">'+title+'</span>'+(rightText?'<div class="page-header-right">'+rightText+'</div>':'')+'</div>';
+}
+function pgFooter(num){return '<div class="page-footer">PAGE '+num+'</div>';}
+
+// === PAGE DATA for pages 4-21 ===
+function buildPage4(){
+ let h='<div class="catalogue-page">';
+ h+='<div class="page-header" style="justify-content:center;font-size:22px;padding:12px">NEW CLINIC SETUP</div>';
+ h+='<div class="page-body">';
+ h+='<div class="purchase-leasing"><span>Available for</span> <span class="check">&#10004;</span> <strong>Purchase</strong> <span class="check">&#10004;</span> <strong>Leasing</strong></div>';
+ h+='<div class="flags-row">';
+ ['MALAYSIA','Selangor','Penang','Johor','Sabah','Sarawak'].forEach(f=>{
+  h+='<div class="flag-item"><div class="flag-circle"><img src="products/flag-'+f.toLowerCase()+'.png" alt="'+f+'" onerror="this.parentElement.textContent=\'🏳\'"></div>'+f+'</div>';
+ });
+ h+='</div>';
+ h+='<div class="hero-image"><img src="products/new-clinic-setup.jpg" alt="New Clinic Setup" onerror="this.outerHTML=\'<div class=product-image-placeholder style=padding:40px>New Clinic Setup Hero Image</div>\'"></div>';
+ h+='<div class="specialised-section"><div><h4>WE ARE SPECIALIZED IN:</h4><ul><li>Medical Disposables</li><li>Medical Rehabilitation Devices</li><li>Medical Diagnostics Equipments</li></ul></div>';
+ h+='<div><h4>VARIOUS PRODUCT RANGE:</h4><div class="product-range-grid"><ul><li>BP Sets</li><li>Nebulizers</li><li>Ambu Bags</li><li>Step Stools</li><li>Drip Stands</li><li>Wheelchairs</li></ul>';
+ h+='<ul><li>Examination Lights</li><li>Examination Couch</li><li>ECG Machines</li><li>Sterilizers</li><li>Snellen chart</li><li>Weighing Scales</li></ul>';
+ h+='<ul><li>Dressing Trolleys</li><li>Suction Machines</li><li>Oxygen Tanks</li><li>X-Ray Viewer</li><li>Thermometers</li><li>Laryngoscopes</li></ul></div></div></div>';
+ h+='</div>';
+ h+=pgFooter(1);
+ h+='</div>';
+ return h;
+}
+
+function specRow(vals){
+ // vals = array of {ico, val} where ico is a unicode/label and val is the measurement
+ return '<div class="spec-row">'+vals.map(function(v){return '<span class="si"><span class="ico">'+v.ico+'</span><span class="val">'+v.val+'</span></span>';}).join('')+'</div>';
+}
+function buildPage5(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const p0=getP(5,0),p1=getP(5,1),p2=getP(5,2),p3=getP(5,3),p4=getP(5,4);
+
+ // === Row 1: Standard Wheelchair (left) | Lightweight Steel Flip Up Armrest PVC (right) ===
+ h+='<div class="grid-row grid-2col">';
+
+ // Product 1: Standard Wheelchair
+ h+='<div class="product-card">';
+ h+='<div class="product-card-row">';
+ h+='<div class="product-qr"><img src="qr/760851507362.png" alt="QR" onerror="this.style.display=\'none\'"></div>';
+ h+='<div><div class="product-name">Standard Wheelchair</div><div class="product-code">760851507362 (Premium)</div></div>';
+ h+='</div>';
+ h+='<div class="product-image"><img src="products/standard-wheelchair.jpg" alt="Standard Wheelchair" onerror="this.outerHTML=\'<div class=product-image-placeholder>Standard Wheelchair</div>\'"></div>';
+ if(p0) h+=priceHTML(p0);
+ h+=specRow([{ico:'↔',val:'64cm'},{ico:'⬍',val:'21cm'},{ico:'⇕',val:'46cm'},{ico:'◎',val:'24"'},{ico:'◉',val:'8"'},{ico:'↕',val:'86cm'}]);
+ h+=specRow([{ico:'⇔',val:'95cm'},{ico:'⬌',val:'40cm'},{ico:'⇳',val:'40cm'},{ico:'▭',val:'48cm'},{ico:'⚖',val:'15kg'},{ico:'♿',val:'100kg'}]);
+ h+='<div class="product-for">For: Home Use</div>';
+ h+='<ul class="product-features">';
+ h+='<li>Plated steel frame</li>';
+ h+='<li>Fixed armrest &amp; legrest</li>';
+ h+='<li>8" Plastic front castor / 8"PVC front castor</li>';
+ h+='<li>24" PVC wheel / 24" solid spoke wheel</li>';
+ h+='</ul>';
+ h+='</div>';
+
+ // Product 2: Lightweight Steel Flip Up Armrest (PVC)
+ h+='<div class="product-card">';
+ h+='<div class="product-name-highlight">Lightweight Steel Flip Up Armrest (PVC)</div>';
+ h+='<div class="product-code">602772349174</div>';
+ h+='<div class="product-qr"><img src="qr/602772349174.png" alt="QR" onerror="this.style.display=\'none\'"></div>';
+ h+='<div class="product-image"><img src="products/lightweight-steel-flip-up-armrest-pvc.jpg" alt="Lightweight Steel Flip Up Armrest (PVC)" onerror="this.outerHTML=\'<div class=product-image-placeholder>Lightweight Steel Flip Up Armrest (PVC)</div>\'"></div>';
+ if(p1) h+=priceHTML(p1);
+ h+=specRow([{ico:'↔',val:'65cm'},{ico:'⬍',val:'22cm'},{ico:'⇕',val:'44cm'},{ico:'◎',val:'20"'},{ico:'◉',val:'7"'},{ico:'↕',val:'88cm'}]);
+ h+=specRow([{ico:'⇔',val:'125cm'},{ico:'⬌',val:'40cm'},{ico:'⇳',val:'40cm'},{ico:'▭',val:'48cm'},{ico:'⚖',val:'14kg'},{ico:'♿',val:'110kg'}]);
+ h+='<div class="product-for">For: Home &amp; Travel Use</div>';
+ h+='<ul class="product-features">';
+ h+='<li>Lightweight steel foldable backrest</li>';
+ h+='<li>Four brakes system , Solid tyre</li>';
+ h+='<li>90 Liftable handrest , Liftable Legrest</li>';
+ h+='<li>PVC</li>';
+ h+='</ul>';
+ h+='</div>';
+ h+='</div>';
+
+ // === Row 2: Aluminium Flip Back Arm Rest (left) | Alum Lightweight Manual WC Flip Up (right) ===
+ h+='<div class="grid-row grid-2col">';
+
+ // Product 3: Aluminium Flip Back Arm Rest
+ h+='<div class="product-card">';
+ h+='<div style="display:flex;align-items:center;gap:4px;margin-bottom:2px"><span style="font-size:12px">🦽</span><div><div class="product-name">Aluminium Flip Back Arm Rest</div><div class="product-code">721352613457 (PVC)</div></div></div>';
+ h+='<div class="product-qr"><img src="qr/721352613457.png" alt="QR" onerror="this.style.display=\'none\'"></div>';
+ h+='<div class="product-image"><img src="products/aluminium-flip-back-arm-rest.jpg" alt="Aluminium Flip Back Arm Rest" onerror="this.outerHTML=\'<div class=product-image-placeholder>Aluminium Flip Back Arm Rest</div>\'"></div>';
+ if(p2) h+=priceHTML(p2);
+ h+=specRow([{ico:'↔',val:'65cm'},{ico:'⬍',val:'22cm'},{ico:'⇕',val:'48cm'},{ico:'◎',val:'20"'},{ico:'◉',val:'7"'},{ico:'↕',val:'88cm'}]);
+ h+=specRow([{ico:'⇔',val:'125cm'},{ico:'⬌',val:'40cm'},{ico:'⇳',val:'40cm'},{ico:'▭',val:'48cm'},{ico:'⚖',val:'11.5kg'},{ico:'♿',val:'110kg'}]);
+ h+='<div class="product-for">For: Home &amp; Travel. Easy Slide from Bed</div>';
+ h+='<ul class="product-features">';
+ h+='<li>Lightweight aluminium foldable backrest</li>';
+ h+='<li>United brakes system , Solid tyre</li>';
+ h+='<li>90 Liftable handrest , Liftable Legrest</li>';
+ h+='<li>Black PVC seat</li>';
+ h+='</ul>';
+ h+='</div>';
+
+ // Product 4: Alum Lightweight Manual Wheelchair Flip Up
+ h+='<div class="product-card">';
+ h+='<div class="product-name-highlight">Alum Lightweight Manual Wheelchair<br>Flip Up (extra armrest support)</div>';
+ h+='<div class="product-code">753275121955 (CANVAS)</div>';
+ h+='<div class="product-image"><img src="products/alum-lightweight-manual-wheelchair-flip-up.jpg" alt="Alum Lightweight Manual Wheelchair Flip Up" onerror="this.outerHTML=\'<div class=product-image-placeholder>Alum Lightweight Manual Wheelchair Flip Up</div>\'"></div>';
+ if(p3) h+=priceHTML(p3);
+ h+=specRow([{ico:'↔',val:'65cm'},{ico:'⬍',val:'22cm'},{ico:'⇕',val:'46cm'},{ico:'◎',val:'20"'},{ico:'◉',val:'6"'},{ico:'↕',val:'88cm'}]);
+ h+=specRow([{ico:'⇔',val:'125cm'},{ico:'⬌',val:'40cm'},{ico:'⇳',val:'40cm'},{ico:'▭',val:'48cm'},{ico:'⚖',val:'11.5kg'},{ico:'♿',val:'110kg'}]);
+ h+='<div class="product-for">For: Light for Car &amp; Travel. Sturdy</div>';
+ h+='<ul class="product-features">';
+ h+='<li>Lightweight Aluminium folding frame</li>';
+ h+='<li>Half folding backrest , Auto-lock united brake</li>';
+ h+='<li>Flip armrest and flip up legrest</li>';
+ h+='<li>6" canvas front castor , 20" rear PU spoke wheel</li>';
+ h+='<li>Product Colour: Black Seat canvas</li>';
+ h+='</ul>';
+ h+='</div>';
+ h+='</div>';
+
+ // === Row 3: Aluminium Pushchair — image left, info right ===
+ h+='<div class="grid-row grid-2col">';
+
+ // Product 5 left: name, code, QR, image
+ h+='<div class="product-card">';
+ h+='<div style="display:flex;align-items:center;gap:4px;margin-bottom:2px"><span style="font-size:12px">🦽</span><div><div class="product-name">Aluminium Pushchair</div><div class="product-code">753275121962 (PVC)</div></div></div>';
+ h+='<div class="product-qr"><img src="qr/753275121962.png" alt="QR" onerror="this.style.display=\'none\'"></div>';
+ h+='<div class="product-image"><img src="products/aluminium-pushchair.jpg" alt="Aluminium Pushchair" onerror="this.outerHTML=\'<div class=product-image-placeholder>Aluminium Pushchair</div>\'"></div>';
+ h+='</div>';
+
+ // Product 5 right: price, specs, for, features
+ h+='<div class="product-card" style="justify-content:flex-start;padding-top:10px">';
+ if(p4) h+=priceHTML(p4);
+ h+=specRow([{ico:'↔',val:'62cm'},{ico:'⬍',val:'26cm'},{ico:'⇕',val:'48cm'},{ico:'◎',val:'12"'},{ico:'◉',val:'6"'},{ico:'↕',val:'91cm'}]);
+ h+=specRow([{ico:'⇔',val:'91cm'},{ico:'⬌',val:'36cm'},{ico:'⇳',val:'42cm'},{ico:'▭',val:'47cm'},{ico:'⚖',val:'10kg'},{ico:'♿',val:'110kg'}]);
+ h+='<div class="product-for">For: Small for Car and Plane</div>';
+ h+='<ul class="product-features">';
+ h+='<li>Aluminium push chair</li>';
+ h+='<li>Half folding backrest auto-lock united brake</li>';
+ h+='<li>Flip up armrest flip up legrest</li>';
+ h+='<li>6" canvas front castor , 12" PU mag wheel</li>';
+ h+='<li>PVC Seat</li>';
+ h+='</ul>';
+ h+='</div>';
+ h+='</div>';
+
+ h+='</div>';
+ h+=pgFooter(2);
+ h+='</div>';
+ return h;
+}
+
+function buildPage6(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const p0=getP(6,0),p1=getP(6,1),p2=getP(6,2),p3=getP(6,3);
+ h+='<div class="grid-row grid-2col">';
+ h+=card(p0,{forText:'Light for Car & Travel, Sturdy',features:['Lightweight Aluminium folding frame','Half folding backrest, Auto-lock united brake','Flip up armrest and flip up legrest','6" PVC front castor, 20" PU spoke wheel']});
+ h+=card(p1,{forText:'Light for Car & Travel, Sturdy',features:['Lightweight Aluminium folding frame','Half folding backrest, Auto-lock united brake','Flip up armrest and flip up legrest','6" PVC front castor, 20" PU spoke wheel']});
+ h+='</div>';
+ h+='<div class="grid-row grid-2col">';
+ h+=card(p2,{forText:'Small for Car and Plane; Travel',features:['Matt Frame Color, with Carrier Bag','Drop Back Handle with Self-locking United Brake, fixed Footrest, Nylon net hard Seat & Back Rest, with Seat Belt','4" Solid Front Castor, 6" Wheel with PU Tire']});
+ h+=card(p3,{forText:'Incontinence, Home use',features:['Frame Color: Grey silver powder coating frame','Fixed PVC Armrest','Fixed Footrest with plastic footplate','8" Solid Front Castor, 24" Spoke Rear Wheel','PVC Black U-shape Cushion + Bucket']});
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(3);
+ h+='</div>';
+ return h;
+}
+
+function buildPage7(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const p0=getP(7,0),p1=getP(7,1),p2=getP(7,2),p3=getP(7,3);
+ h+='<div class="grid-row grid-2col">';
+ h+=card(p0,{forText:'Mobility difficulties; Reduce bed sores',features:['Chromed plated steel frame','Reclining high back','Detachable elevating legrest','8"PVC front castor, 24" solid spoke wheel']});
+ h+=card(p1,{forText:'Mobility difficulties; Incontinence; Reduce bed sores',features:['Chromed plated steel frame','Reclining high back','Detachable elevating legrest','8" PVC front castor, 24" solid spoke wheel','PVC Black U-shape Cushion + Bucket']});
+ h+='</div>';
+ h+='<div class="grid-row grid-2col">';
+ h+=card(p2,{forText:'Overweight',features:['Powder coated steel frame, Double crossed','Flip back armrest, Detachable legrest bal','200*50 PU castor, Seat width 56cm','24" solid spoke wheel']});
+ h+=card(p3,{forText:'Overweight. Basic model',features:['Heavy Duty: Max 130 kg','Powder coated steel frame','Seat Width 51cm']});
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(4);
+ h+='</div>';
+ return h;
+}
+
+function buildPage8(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','ELECTRIC WHEELCHAIR SERIES');
+ h+='<div class="page-body">';
+ const pp=byPage[8]||[];
+ // Top row: 3 auto wheelchairs
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[0],{forText:'Travel. Can be taken on flight',features:['Lightweight Steel powder coating frame','Seat 42cm','10AH lithium battery (removable)','front 7"; rear 9" wheels','Range: 10-15km','Flip up armrest & legrest']});
+ h+=card(pp[1],{forText:'Travel. Can be taken on flight',features:['Lightweight aluminium frame','Seat 46cm','10AH lithium battery (removable)','front 7"; rear 9" wheels','Range: 10-15km','Flip up armrest & legrest','An extra button at the back of push handle for carer to easy push forward']});
+ h+=card(pp[2],{forText:'Heavy Duty. Max 130 kg, Lack of Arm Strength',features:['Longer Range: up to 20km','Powder coated steel frame','Half folding backrest','Flip up armrest, detachable legrest','12AH*2 Lead Acid battery','200*10 PU front castor, 12" PU rear wheel']});
+ h+='</div>';
+ // Cura The Basic divider
+ h+='<div style="text-align:center;margin:8px 0;position:relative"><em style="font-size:16px;font-family:serif;color:#666">Cura The Basic</em><br><span style="font-size:10px;color:#999">Affordable Essentials</span><span class="new-badge" style="position:relative;right:auto;top:auto;margin-left:10px">NEW</span></div>';
+ // Bottom row: 3 electric wheelchairs
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[3],{forText:'Greater Independence; Lack of Arm Strength',features:['Steel frame','12AH*2 lead acid battery','Range: 6-10km','Mesh breathable cushion','Flip up armrest & legrest','Fodable backrest']});
+ h+=card(pp[4],{forText:'Greater Independence; Lack of Arm Strength',features:['Steel frame','12AH*2 Lithium battery','Range: 10-15km','Mesh breathable cushion','Flip up armrest & legrest','Fodable backrest']});
+ h+=card(pp[5],{forText:'Greater Independence; Lack of Arm Strength',features:['Steel frame','Convertible to manual pushing with blue buttons on rear wheels','12AH*2 Lead acid battery','Range: 6-10km','Ultra-wide seat: 56cm','Mesh breathable cushion','Removable battery','Flip up armrest','Detachable legrest','Fodable backrest']});
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(5);
+ h+='</div>';
+ return h;
+}
+
+function buildPage9(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const pp=byPage[9]||[];
+ // Top row: 3 hospital beds
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[0],{forText:'Bedridden',features:['Guardrail Material: Aluminium','Crank Material: Stainless Steel','Comes with Mattress, Dining table, Headboard & Footboard','Mattress: 8cm canvas canvas','(H 40-70cm) x (L 208cm) x (W 96cm)','Max capacity: 180kg']});
+ h+=card(pp[1],{forText:'Bedridden, and frequent up and down from bed',features:['Guardrail Material: Aluminium','Crank Material: Stainless Steel','Comes with Mattress, Dining table, Headboard & Footboard','Mattress: 8cm canvas','(H 40-70cm) x (L 208cm) x (W 98cm)','Max capacity: 240kg']});
+ h+=card(pp[2],{forText:'Bedridden',features:['Sitting position','Commode','Head washing','Head Upwards','Left Right Turning','Dining Table and IV Pole included','8 cm canvas mattress','(H 40cm) x (L 208cm) x (W 96cm)','Max capacity: 180kg']});
+ h+='</div>';
+ // Bottom row: 2 beds + mattress column
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[3],{forText:'Bedridden, and frequent up and down from bed',features:['Guardrail Material: Aluminium','Crank Material: Stainless Steel','Comes with Mattress, Electric controller, Dining table, Headboard & Footboard','Mattress: 8cm canvas','Warranty: 1 year','With Manual crank for blackout','(H 40-70cm) x (L 208cm) x (W 98cm)','Max capacity: 240kg']});
+ h+=card(pp[4],{forText:'Bedridden, and frequent up and down from bed',features:['ICU type','Left right turning','Head adjustment','Leg dropping','Leg adjustment','Commode','Headwash','(H 40 cm) x (L 208cm) x (W 96cm)','Max capacity: 240kg']});
+ // Mattress column
+ let mh='<div class="product-card">';
+ mh+='<div class="product-name" style="font-size:13px;font-weight:700;margin-bottom:6px">Mattress Only</div>';
+ mh+='<div class="product-image"><img src="products/mattress-only.jpg" alt="Mattress" onerror="this.outerHTML=\'<div class=product-image-placeholder>Mattress</div>\'"></div>';
+ [pp[5],pp[6],pp[7]].forEach(mp=>{
+  if(mp){mh+='<div style="margin:4px 0"><div class="product-name">'+mp.n+'</div>'+priceHTML(mp)+'</div>';}
+ });
+ mh+='</div>';
+ h+=mh;
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(6);
+ h+='</div>';
+ return h;
+}
+
+function buildPage10(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const pp=byPage[10]||[];
+ // 4 items stacked vertically, each with left image / right text
+ pp.forEach(p=>{
+  h+='<div class="left-image-layout">';
+  h+='<div class="left-col">';
+  if(p.code) h+='<div class="product-qr" style="margin-bottom:4px"><img src="qr/'+p.code+'.png" alt="QR" onerror="this.style.display=\'none\'"></div>';
+  const slug=p.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');
+  h+='<div class="product-image" style="flex:1"><img src="products/'+slug+'.jpg" alt="'+p.n+'" onerror="this.outerHTML=\'<div class=product-image-placeholder>'+p.n.replace(/'/g,"&#39;")+'</div>\'"></div>';
+  if(p.n.includes('2 Function Auto')) h+='<div style="font-size:8px;font-style:italic;margin-top:4px">To be put on top of a regular bed, bed frame not included</div>';
+  h+='</div>';
+  h+='<div class="right-col">';
+  h+='<div class="product-name" style="font-size:14px">'+p.n+'</div>';
+  let feats=[];
+  if(p.n.includes('2 Function Auto')) feats=['Easy adjustment with remote control.','Two key functions: backrest & legrest.','Improves patient comfort.','Reduces caregiver workload.','Safe & durable design.','(L 208cm) x (W 96cm)','Max capacity: 180kg','Product weight 32kg'];
+  else if(p.n.includes('5-Function')) feats=['With Wheelchair','Back Lifting 0-70°','Leg Lifting 0-35°','Leg Dropping - 55-0°','Shampoo basin','Commode','(H 40 cm) x (L 208cm) x (W 96cm)','Max capacity: 180kg','Product weight 98kg'];
+  else if(p.n.includes('manual knob')) feats=['Easy manual height adjustment','Durable & low-maintenance','Stable and secure locking','Affordable option','Suitable for various users','(H 105 cm) x (L 81cm) x (W 35.5cm)'];
+  else if(p.n.includes('Hydraulic')) feats=['Adjustable height & tabletop angle','Strong & durable frame','Patient-friendly design with wheels & brakes','Non-slip, easy-to-clean surface','Versatile for multiple bed-side uses','(H 105cm) x (L 80cm) x (W 40cm)'];
+  if(p.n.includes('2 Function Auto')) h+='<div class="product-for">For: Bedridden, and frequent up and down from bed</div>';
+  if(feats.length) h+='<ul class="product-features" style="font-size:10px">'+feats.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
+  h+=priceHTML(p);
+  h+='</div></div>';
+ });
+ h+='</div>';
+ h+=pgFooter(7);
+ h+='</div>';
+ return h;
+}
+
+function buildPage11(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const pp=byPage[11]||[];
+ // Row 1: 4 beds
+ h+='<div class="grid-row grid-4col">';
+ const beds1=[
+  {i:0,f:'ICU use',feats:['Backrest, legrest lifting, height adjustment, Trendelenburg, leg extension','Electric & manual CPR','Can be used in X-ray','Backup Battery','Weighing Scale','Customizable- to add or reduce specs']},
+  {i:1,f:'Bedridden, and frequent up and down from bed',feats:['Head and leg lifting','Side lifting','Bed Rotating','Solid wood style']},
+  {i:2,f:'Bedridden, and frequent up and down from bed',feats:['Head and leg lifting','Height Adjustment','Solid wood style']},
+  {i:3,f:'Bedridden, and frequent up and down from bed',feats:['Head and leg lifting','Height Adjustment','Cartoon Design bedframe']}
+ ];
+ beds1.forEach(b=>{h+=card(pp[b.i],{forText:b.f,features:b.feats});});
+ h+='</div>';
+ // Section: Examination Table
+ h+='<div class="section-title">Examination Table</div>';
+ h+='<div class="grid-row grid-4col">';
+ const exam=[
+  {i:4,f:'Clinic / hospital',feats:['Movable','Hydraulic']},
+  {i:5,f:'Basic Use',feats:['Head Lifting']},
+  {i:6,f:'Comfort use',feats:['Head rest','Foldable']},
+  {i:7,f:'Gynecological use',feats:['Head and leg adjustment']}
+ ];
+ exam.forEach(b=>{h+=card(pp[b.i],{forText:b.f,features:b.feats});});
+ h+='</div>';
+ // Section: Transfer Stretcher
+ h+='<div class="section-title">Transfer Stretcher</div>';
+ h+='<div class="grid-row grid-4col">';
+ const str=[
+  {i:8,feats:['With 2 wheels','2 fold']},
+  {i:9,feats:['Removable top stretcher','Backrest lifting']},
+  {i:10,feats:['Backrest lifting','United brake','IV Pole','Adjustable Siderail']},
+  {i:11,feats:['Backrest, legrest lifting & Trendelenburg','United brake','IV Pole','Adjustable Aluminum Siderail','Oxygen tank holder']}
+ ];
+ str.forEach(b=>{h+=card(pp[b.i],{features:b.feats});});
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(8);
+ h+='</div>';
+ return h;
+}
+
+function buildPage12(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const pp=byPage[12]||[];
+ // Row 1: 4 items
+ h+='<div class="grid-row grid-4col">';
+ h+=card(pp[0],{features:['3 drawers']});
+ h+=card(pp[1],{features:['with wheels']});
+ h+=card(pp[2],{features:['Option of Electric or Manual','Back tilt','Height adjustment']});
+ h+=card(pp[3],{features:['Bin','IV pole','Top tray']});
+ h+='</div>';
+ // Row 2: 4 items
+ h+='<div class="grid-row grid-4col">';
+ // pp[3] is Emergency Trolley already shown, next items
+ h+=card(pp[3],{features:['Bin','IV pole']});
+ h+=card(pp[4],{features:['Stainless steel']});
+ h+=card(pp[5],{features:['Stainless steel']});
+ h+=card(pp[6],{features:['4-fold']});
+ h+='</div>';
+ // Row 3: Operating Stool
+ h+='<div class="grid-row" style="grid-template-columns:1fr 2fr">';
+ h+=card(pp[7],{features:['Adjustable hydraulic height']});
+ h+='<div></div>';
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(9);
+ h+='</div>';
+ return h;
+}
+
+function buildPage13(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const pp=byPage[13]||[];
+ // Row 1: 4 items
+ h+='<div class="grid-row grid-4col">';
+ h+=card(pp[0],{features:['Stainless steel']});
+ h+=card(pp[1],{features:['Stainless steel']});
+ h+=card(pp[2],{features:['Stainless stee']});
+ h+=card(pp[3],{features:['Stainless stee']});
+ h+='</div>';
+ // Row 2: 4 items
+ h+='<div class="grid-row grid-4col">';
+ h+=card(pp[4],{features:['Convertible to bed']});
+ h+=card(pp[5],{features:['With IV pole','Legrest','Side basket']});
+ // Hoist (manual/electric combined)
+ let hoistH='<div class="product-card">';
+ const slug6=pp[6]?pp[6].n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,''):'hoist';
+ hoistH+='<div class="product-image"><img src="products/'+slug6+'.jpg" alt="Hoist" onerror="this.outerHTML=\'<div class=product-image-placeholder>Hoist</div>\'"></div>';
+ hoistH+='<div class="product-name">Hoist (Manual or Electric)</div>';
+ hoistH+='<ul class="product-features"><li>Max weight 180kg</li><li>Lifting Speed: 4-9mm/s</li></ul>';
+ if(pp[6]) hoistH+=priceHTML(pp[6]);
+ if(pp[7]) hoistH+=priceHTML(pp[7]);
+ hoistH+='</div>';
+ h+=hoistH;
+ h+=card(pp[8],{features:['With Commode']});
+ h+='</div>';
+ // Row 3: Dialysis + Dental
+ h+='<div class="grid-row grid-3col">';
+ let dialH='<div class="product-card">';
+ dialH+='<div class="product-image"><img src="products/dialysis-chair.jpg" alt="Dialysis Chair" onerror="this.outerHTML=\'<div class=product-image-placeholder>Dialysis Chair</div>\'"></div>';
+ dialH+='<div class="product-name">Dialysis Chair</div>';
+ dialH+='<ul class="product-features"><li>Available in Electric and Manual</li></ul>';
+ if(pp[9]) dialH+=priceHTML(pp[9]);
+ if(pp[10]) dialH+=priceHTML(pp[10]);
+ dialH+='</div>';
+ h+=dialH;
+ // Dental chair placeholder
+ h+='<div class="product-card"><div class="product-image"><img src="products/dental-automated-chair.jpg" alt="Dental Chair" onerror="this.outerHTML=\'<div class=product-image-placeholder>Dental Automated Chair</div>\'"></div><div class="product-name">Dental Automated Chair</div><ul class="product-features"><li>Full dental system</li></ul><div class="product-price">RSP: Available on Request</div></div>';
+ h+='<div></div>';
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(10);
+ h+='</div>';
+ return h;
+}
+
+function buildPage14(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const pp=byPage[14]||[];
+ // Row 1: 3 walkers
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[0],{forText:'Good arm strength, slow and stable pace',features:['Matt Color','Height adjustable','Reciprocal frame','4 pc per carton','100kg max weight']});
+ h+=card(pp[1],{forText:'Weaker arm strength, push to move',features:['Matt Color','Reciprocal frame','With PVC handle','Fitted with durable rubber shoes','4 pc per carton','100kg max weight']});
+ h+=card(pp[2],{forText:'Easier to stand up from sitting position',features:['Light weight With PVC handle','Reciprocal frame','Height adjustable','Fitted with durable rubber shoes','4 pc per carton','100kg max weight']});
+ h+='</div>';
+ // Row 2: 3 walkers (including the hidden one)
+ h+='<div class="grid-row grid-3col">';
+ // AluminiumStraight Walker (white) - not in products array but visible on page
+ h+='<div class="product-card"><div class="product-image"><img src="products/aluminium-straight-walker-white.jpg" alt="Aluminium Straight Walker (white)" onerror="this.outerHTML=\'<div class=product-image-placeholder>Aluminium Straight Walker (white)</div>\'"></div><div class="product-name">AluminiumStraight Walker (white)</div><div class="product-code">606582188862</div><div class="product-price">RSP: RMxxxx</div><div class="product-for">For: Easier to stand up from sitting position; incontinence</div><ul class="product-features"><li>Matt Color</li><li>Height adjustable</li><li>Reciprocal frame</li><li>4 pc per carton</li><li>100kg max weight</li></ul></div>';
+ h+=card(pp[3],{forText:'Good arm strength, slow and stable pace',features:['Reciprocal frame adjustable height','Stand on its own without falling','Aluminium frame with stainless steel middle bars and legs','4 pc per carton','100kg max weight']});
+ h+=card(pp[4],{forText:'Weaker arm strength, push to move',features:['Reciprocal frame','Adjustable height','Aluminium frame with stainless steel middle bars and legs','4 pc per carton','100kg max weight']});
+ h+='</div>';
+ // Row 3: 3 walkers
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[5],{forText:'Easier to stand up from sitting position; incontinence',features:['6-in-1 functions: walker, commode ad shower chair','Aluminium Framework with rubber tip.','Adjustable height','Quickly detachable foldable','18" Seat width','1 pc per carton','100kg max weight']});
+ h+=card(pp[6],{forText:'Easier to stand up from sitting position; incontinence',features:['2-in-1 functions: walker & chair','Aluminium Framework with rubber tip.','Adjustable height','Quickly detachable foldable','2 pcs per carton','100kg max weight']});
+ h+=card(pp[7],{forText:'Easier to stand up from sitting position',features:['6" castor','With brake','With Basket','1 pc/ ctn','100kg max weight']});
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(11);
+ h+='</div>';
+ return h;
+}
+
+function buildPage15(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','STEEL SERIES');
+ h+='<div class="page-body">';
+ const pp=byPage[15]||[];
+ // Row 1: 3 commodes
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[0],{forText:'Bedside & with Limited Mobility',features:['Chromed plated steel foldable','Foldable frame','Height adjustable','2 pc per carton','100kg Max weight']});
+ h+=card(pp[1],{forText:'Push to position over a standard toilet',features:['Steel Commode Wheelchair','Frame Color: Chrome Plating, Foldable & Adjustable Height Frame','Plastic Toilet Seat with Cover & Bucket','3" Castors, Rear Castors with Lock','1 pc/ctn','100kg Max weight']});
+ h+=card(pp[2],{forText:'Economy & better coating',features:['Steel Commode Chair','Foldable','Frame Color: Powder coated black','Plastic Toilet Seat & Bucket','2 pc per carton','100kg Max weight']});
+ h+='</div>';
+ // Row 2: 2 commodes
+ h+='<div class="grid-row grid-2col" style="max-width:66%">';
+ h+=card(pp[3],{forText:'Economy & to position over squad-toilet; patient who can sit straight',features:['Steel Commode Wheelchair','Frame Color: Chrome Plating,','Foldable','Plastic Toilet Seat','6 pc per carton','100kg Max weight']});
+ h+=card(pp[4],{forText:'Economy & patient who can sit straight',features:['Steel Commode Chair','Frame Color: Black Frame','Foldable Frame','Plastic Toilet Seat','Anti-skid Rubber Tips','2 pc per carton','100kg Max weight']});
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(12);
+ h+='</div>';
+ return h;
+}
+
+function buildPage16(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','ALUMINIUM SERIES');
+ h+='<div class="page-body">';
+ const pp=byPage[16]||[];
+ // Row 1: 3 commodes
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[0],{forText:'Bedside; with limited mobility; shower',features:['Aluminium Commode Chair','Foldable & Adjustable Height Alum.','Frame Color: Matt Silver','Plastic Toilet Seat with Cover & Bucket','Seat Pad NOT INCLUDED','Max weight: 150kg','2 in 1','1pc/ctn']});
+ h+=card(pp[1],{forText:'Push to position over a standard toilet; shower (wipes the wheels after use in shower)',features:['Aluminium Commode Chair','Foldable & Adjustable Height Aluminium','Frame Color: Matt Silver','Plastic Toilet Seat with Cover & Bucket','3" Castors, Rear Castors with Lock','1pc/ctn','100kg Max weight']});
+ h+=card(pp[2],{forText:'Bedside; weak back strength; shower',features:['Aluminium','Foldable frame','Height adjustable','U shaped padded seat','bucket included','Mesh backrest','180kg Max weight','1pc/ctn']});
+ h+='</div>';
+ // Row 2: 1 commode
+ h+='<div class="grid-row grid-2col" style="max-width:50%">';
+ h+=card(pp[3],{forText:'Bedside; weak back strength; shower (wipes the wheels after use in shower)',features:['Aluminium Commode Wheelchair','Frame Color: Chrome Plating','PaddedToilet Seat with Cover & Bucket','3" Castors with Lock','Flip up footrest','1 pc per carton','100kg Max weight','1pc/ctn']});
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(13);
+ h+='</div>';
+ return h;
+}
+
+function buildPage17(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const pp=byPage[17]||[];
+ // Row 1: 3 canes
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[0],{forText:'Outdoor resting',features:['Aluminium Seat Cane','Adjustable Height','Seat board','100kg max','10 items per carton']});
+ h+=card(pp[1],{forText:'Outdoor resting',features:['Aluminium Seat Cane','Foam Handle','Seat board','100kg max','10 items per carton']});
+ h+=card(pp[2],{forText:'More stable grip, for slow walk',features:['Aluminium Walking Stick','Upper Tube: Bronze Color','Handle: Black PVC','100kg max','10 items per carton']});
+ h+='</div>';
+ // Row 2: 3 canes
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[3],{forText:'More stable grip, for slow walk',features:['Aluminium Quad Can','Curved handle','Adjustable height','100kg max','20 items per carton']});
+ h+=card(pp[4],{forText:'Small and light for travel',features:['Foldable Walking Stick Aluminium','Bronze Color','100kg max','60 items per sack']});
+ h+=card(pp[5],{forText:'Daily use with low mobility difficulties',features:['Walking Stick Aluminium','Bronze Color','100kg max','20 items per carton']});
+ h+='</div>';
+ // Row 3: 3 canes
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[6],{forText:'More stable grip, for slow walk, better comfort',features:['Walking Stick Aluminium','Upper tube: blue/purple','Narrow: 3 legs; Wide: 4 legs','Base: Black plastic','100kg max','10 items per carton']});
+ h+=card(pp[7],{forText:'Daily use; stick can stand on its own; exible for uneven surface',features:['Aluminium Walking Stick','Upper Tube: Aluminium Red/Purple/Blue (random)','Handle: Black PVC','Base: Black Rubber & PVC','100kg max','20 items per carton']});
+ h+=card(pp[8],{forText:'Daily use; stick can stand on its own; for uneven surface',features:['Aluminium Walking Stick','Upper Tube: Aluminium Red/Purple/Blue (random)','Handle: Black PVC','Base: Black Rubber','100kg max','20 items per carton']});
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(14);
+ h+='</div>';
+ return h;
+}
+
+function buildPage18(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const pp=byPage[18]||[];
+ // Row 1: 3 items
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[0],{features:['Stainless Steel Seat','Foam Handle','Seat board','100kg max','10 pcs per carton']});
+ h+=card(pp[1],{features:['Fixed height','8 skeletons','Water resistant & UV protection']});
+ h+=card(pp[2],{features:['Adjustable height at handle','8 skeletons','Water resistant UV protection']});
+ h+='</div>';
+ // Row 2: 2 crutches
+ h+='<div class="grid-row grid-2col">';
+ h+=card(pp[3],{forText:'People with weak upper strength & balance.',features:['Three Size: L | M | S (Pair)','100kg max','Tip: Rubber','Handle and Underarm Pad: TPR','Function: Adjustable Height','Height of crutch (L: 135-155cm), (M: 116-137cm), (S: 95-115)','10 pairs per carton']});
+ h+=card(pp[4],{forText:'Long term crutch user; better stability',features:['One Size Aluminum Crutch (Pair)','100kg max','Handle: Foam','Tip: Rubber','Holder/Hook: Plastic','Function: Adjustable Height','20 pc per carton']});
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(15);
+ h+='</div>';
+ return h;
+}
+
+function buildPage19(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const pp=byPage[19]||[];
+ // Row 1: 3 items
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[0],{forText:'Low risk bedsores patient',features:['Max Patient Weight: 135kg','0.85kg pump weight','1 year warranty on motor','Low noise pump <50dB','Alternating Pressure','5.0-5.5L/min; with 10-15mins cycle time','4 pc/ctn']});
+ h+=card(pp[1],{forText:'High risk/severe bedsores patient',features:['Max Patient Weight: 135kg','0.85kg pump weight','1 year warranty on motor','Low noise pump <50dB','Alternating Pressure','5.0-5.5L/min; with 10-15mins cycle time','4 pc/ctn']});
+ h+=card(pp[2],{forText:'the collection or urine and excreta of bedridden patients.',features:['Max Patient Weight: 100kg','10 pc/ctn']});
+ h+='</div>';
+ // Row 2: 3 items
+ h+='<div class="grid-row grid-3col">';
+ h+=card(pp[3],{forText:'the collection or urine and excreta of bedridden patients.',features:['Max Patient Weight: 100kg','59 pc/ctn']});
+ h+=card(pp[4],{forText:'For the collection or urine and excreta of bedridden patients.',features:['Max Patient Weight: 100kg','48 pc/ctn']});
+ h+=card(pp[5],{forText:'Postpartum immersion. Exposure of hemorrhoids, Irritation of the intimate parts.',features:['Max Patient Weight: 100kg','10 pc/ctn']});
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(16);
+ h+='</div>';
+ return h;
+}
+
+function buildPage20(){
+ let h='<div class="catalogue-page">';
+ h+=pgHeader('REHABILITATION EQUIPMENT','');
+ h+='<div class="page-body">';
+ const pp=byPage[20]||[];
+ // Topseal Underpad
+ h+='<div class="diaper-row">';
+ h+='<div><div class="product-image"><img src="products/topseal-underpad.jpg" alt="Topseal Underpad" onerror="this.outerHTML=\'<div class=product-image-placeholder>Topseal Underpad</div>\'"></div>';
+ if(pp[0]) h+=priceHTML(pp[0]);
+ h+='</div>';
+ h+='<div><div class="product-name" style="font-size:14px;font-weight:700">TOPSEAL UNDERPAD</div>';
+ h+='<ul class="product-features" style="font-size:10px"><li>Premium 5 layers</li><li>70gsm with 5 SAP</li><li>10 pcs per pack</li><li>15 packs per inner carton</li><li>Size: (M) 60 x 90cm & (L) 75 x 75cm</li></ul>';
+ h+='<table class="size-table"><tr><th>SIZE AVAILABLE</th><th></th></tr><tr><td style="background:#5bc5c2;color:#fff">M</td><td>606582185526</td></tr><tr><td style="background:#5bc5c2;color:#fff">L</td><td>606582185533</td></tr></table>';
+ h+='</div></div>';
+ // Topseal Adult Pants
+ h+='<div class="diaper-row">';
+ h+='<div><div class="product-image"><img src="products/topseal-adult-pants.jpg" alt="Topseal Adult Pants" onerror="this.outerHTML=\'<div class=product-image-placeholder>Topseal Adult Pants</div>\'"></div>';
+ if(pp[1]) h+=priceHTML(pp[1]);
+ h+='</div>';
+ h+='<div><div class="product-name" style="font-size:14px;font-weight:700">TOPSEAL ADULT PANTS</div>';
+ h+='<ul class="product-features" style="font-size:10px"><li>Economy Version</li><li>M (1200ml): 10pcs*10pack per carton</li><li>L (1300ml): 10pcs*10pack per carton</li><li>XL (1400ml): 10pcs*10pack percarton</li><li>M Waist: 60cm -110cm</li><li>L Waist: 75cm -130cm</li><li>XL Waist: 95cm -160cm</li></ul>';
+ h+='<table class="size-table"><tr><th>SIZE AVAILABLE</th><th></th></tr><tr><td style="background:#5bc5c2;color:#fff">M</td><td>606582185434</td></tr><tr><td style="background:#5bc5c2;color:#fff">L</td><td>606582185458</td></tr><tr><td style="background:#5bc5c2;color:#fff">XL</td><td>606582185465</td></tr></table>';
+ h+='</div></div>';
+ // Topseal Adult Diapers
+ h+='<div class="diaper-row">';
+ h+='<div><div class="product-image"><img src="products/topseal-adult-diapers.jpg" alt="Topseal Adult Diapers" onerror="this.outerHTML=\'<div class=product-image-placeholder>Topseal Adult Diapers</div>\'"></div>';
+ if(pp[2]) h+=priceHTML(pp[2]);
+ h+='</div>';
+ h+='<div><div class="product-name" style="font-size:14px;font-weight:700">TOPSEAL ADULT DIAPERS</div>';
+ h+='<ul class="product-features" style="font-size:10px"><li>Economy Version</li><li>M (1200ml): 10pcs*10pack per carton</li><li>L (1360ml): 10pcs*10pack per carton</li><li>XL (1440ml): 10pcs*10pack percarton</li><li>M Waist: 60cm -110cm</li><li>L Waist: 75cm -130cm</li><li>XL Waist: 95cm -150cm</li></ul>';
+ h+='<table class="size-table"><tr><th>SIZE AVAILABLE</th><th></th></tr><tr><td style="background:#5bc5c2;color:#fff">M</td><td>606582185496</td></tr><tr><td style="background:#5bc5c2;color:#fff">L</td><td>606582185502</td></tr><tr><td style="background:#5bc5c2;color:#fff">XL</td><td>606582185519</td></tr></table>';
+ h+='</div></div>';
+ h+='</div>';
+ h+=pgFooter(17);
+ h+='</div>';
+ return h;
+}
+
+function buildPage21(){
+ let h='<div class="catalogue-page">';
+ h+='<div class="page-header" style="background:linear-gradient(135deg,#6c757d,#495057)">REHABILITATION EQUIPMENT-SPARE PARTS</div>';
+ h+='<div class="page-body">';
+ // Spare parts - 4x4 grid of items (page 21 has no entries in products array, so we hardcode)
+ const spares=[
+  {n:'Rubber Tip for Walker 4 Pieces (28mm)',code:'760851507133',p:'RM12.00'},
+  {n:'Commode Cover/ Seat/ wheels/ bucket',code:'',p:'RM 30/ 30/ 15/ 15/ 30'},
+  {n:'Rubber Tip for Commode 4 Pieces (25mm)',code:'753275121344',p:'RM14.50'},
+  {n:'Rubber Tip for Kerusi Solat (4pcs)',code:'721352613389',p:'RM8.50'},
+  {n:'Rubber Tip for Tripod Cane Seat 3 Pieces',code:'760851507256',p:'RM10.00'},
+  {n:'Quad Cane Rubber Tip 4 Pieces (narrow/wide)',code:'753275122402',p:'RM12.00'},
+  {n:'Rubber Tip for Walking Stick 2 Pieces',code:'760851507034',p:'RM8.00'},
+  {n:'Rubber Tip for flex Base 1pc',code:'721352613396',p:'RM16.50'},
+  {n:'Rubber Tip for Shoulder Crutch 2 Pieces',code:'760851507263',p:'RM8.00'},
+  {n:'Underarm Pad for Shoulder Crutch 2 Pieces',code:'753275121337',p:'RM14.00'},
+  {n:'Handgrip for Shoulder Crutch 2 Pieces',code:'753275122594',p:'RM14.00'},
+  {n:'Rubber Tip for small quad base 1pc',code:'721352613402',p:'RM12.00'},
+  {n:'Handgrip for Elbow Crutch 2 Pieces',code:'753275122600',p:'RM14.00'},
+  {n:'Tyre only (PU)- 20", 24"',code:'xxxx',p:'RM45.00-60.00'},
+  {n:'Rubber Tip for Elbow Crutch 2 Pieces',code:'760851507317',p:'RM14.00'},
+  {n:'Wheelchair PVC seat Standard or lightweight WC',code:'606582186608',p:'RM50.00'},
+  {n:'Bubble Mattress Only',code:'606582186639',p:'RM80.00'},
+  {n:'Whole wheel (PU)- 6", 16", 20", 24"',code:'',p:'RM75.00- 95.00'},
+  {n:'Wheelchair armrest',code:'606582186615',p:'RM10.00'},
+  {n:'Battery for Electric Wheelchair Travel (fixed or quick release)',code:'606582186622',p:'RM285.00 - RM335'}
+ ];
+ h+='<div class="product-grid grid-4col">';
+ spares.forEach(s=>{
+  const slug=s.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');
+  h+='<div class="spare-card">';
+  h+='<div class="product-image"><img src="products/'+slug+'.jpg" alt="'+s.n+'" onerror="this.outerHTML=\'<div class=product-image-placeholder style=font-size:8px>'+s.n.replace(/'/g,"&#39;")+'</div>\'"></div>';
+  h+='<div class="product-name">'+s.n+'</div>';
+  if(s.code) h+='<div class="product-code">'+s.code+'</div>';
+  h+='<div class="product-price">'+s.p+'</div>';
+  h+='</div>';
+ });
+ h+='</div>';
+ h+='</div>';
+ h+=pgFooter(18);
+ h+='</div>';
+ return h;
+}
+
+const htmlPages={
+};
 
 const content=document.getElementById('content');
 for(let i=1;i<=64;i++){
  const div=document.createElement('div');
  div.className='page-container';
  div.id='page-'+i;
- let html='<img src="Catalogue Page by page/'+i+'.jpg" alt="Page '+i+'" loading="lazy">';
- if(byPage[i]){
-  byPage[i].forEach(p=>{
-   if(!p.pos||p.pos[3]===0) return;
-   const sp=savedPos[p._i];
-   const l=sp?sp[0]:p.pos[0], t=sp?sp[1]:p.pos[1], w=sp?sp[2]:p.pos[2], h=sp?sp[3]:p.pos[3];
-   const sv=saved[p._i]||'';
-   const dp=sv||p.p;
-   const cls=sv?'price-overlay custom-saved':'price-overlay';
-   html+='<div class="'+cls+'" id="ov-'+p._i+'" data-idx="'+p._i+'" style="left:'+l+'%;top:'+t+'%;width:'+w+'%;height:'+h+'%" title="'+p.n+'">';
-   html+='<span class="po-text">RSP: '+dp+'</span>';
-   html+='<input type="text" id="edit-'+p._i+'" value="'+dp+'" data-default="'+p.p+'" data-idx="'+p._i+'">';
-   html+='</div>';
-  });
+ if(htmlPages[i]){
+  // Render as HTML page
+  div.innerHTML=htmlPages[i]();
+ } else {
+  // Render as image with price overlays
+  let html='<img src="Catalogue Page by page/'+i+'.jpg" alt="Page '+i+'" loading="lazy">';
+  if(byPage[i]){
+   byPage[i].forEach(p=>{
+    if(!p.pos||p.pos[3]===0) return;
+    const sp=savedPos[p._i];
+    const l=sp?sp[0]:p.pos[0], t=sp?sp[1]:p.pos[1], w=sp?sp[2]:p.pos[2], h=sp?sp[3]:p.pos[3];
+    const sv=saved[p._i]||'';
+    const dp=sv||p.p;
+    const cls=sv?'price-overlay custom-saved':'price-overlay';
+    html+='<div class="'+cls+'" id="ov-'+p._i+'" data-idx="'+p._i+'" style="left:'+l+'%;top:'+t+'%;width:'+w+'%;height:'+h+'%" title="'+p.n+'">';
+    html+='<span class="po-text">RSP: '+dp+'</span>';
+    html+='<input type="text" id="edit-'+p._i+'" value="'+dp+'" data-default="'+p.p+'" data-idx="'+p._i+'">';
+    html+='<div class="resize-handle"></div>';
+    html+='</div>';
+   });
+  }
+  div.innerHTML=html;
  }
- div.innerHTML=html;
  content.appendChild(div);
  const lbl=document.createElement('div');
  lbl.className='page-label';
@@ -593,6 +1383,7 @@ function resetPrices(){
 }
 
 let dragTarget=null,dragStartX,dragStartY,dragOrigLeft,dragOrigTop;
+let resizeTarget=null,resizeStartX,resizeStartY,resizeOrigW,resizeOrigH;
 function toggleAdjust(){
  adjustMode=!adjustMode;
  const btn=document.getElementById('btnAdjust');
@@ -614,15 +1405,32 @@ function toggleAdjust(){
 
 document.addEventListener('mousedown',e=>{
  if(!adjustMode) return;
+ // Check if clicking resize handle
+ if(e.target.classList.contains('resize-handle')){
+  e.preventDefault();e.stopPropagation();
+  resizeTarget=e.target.closest('.price-overlay');
+  const rect=resizeTarget.parentElement.getBoundingClientRect();
+  resizeStartX=e.clientX;resizeStartY=e.clientY;
+  resizeOrigW=parseFloat(resizeTarget.style.width);
+  resizeOrigH=parseFloat(resizeTarget.style.height);
+  return;
+ }
  const ov=e.target.closest('.price-overlay');
  if(!ov) return;
  e.preventDefault();
  dragTarget=ov;
- const rect=ov.parentElement.getBoundingClientRect();
  dragStartX=e.clientX;dragStartY=e.clientY;
  dragOrigLeft=parseFloat(ov.style.left);dragOrigTop=parseFloat(ov.style.top);
 });
 document.addEventListener('mousemove',e=>{
+ if(resizeTarget){
+  const rect=resizeTarget.parentElement.getBoundingClientRect();
+  const dw=((e.clientX-resizeStartX)/rect.width)*100;
+  const dh=((e.clientY-resizeStartY)/rect.height)*100;
+  resizeTarget.style.width=Math.max(3,resizeOrigW+dw)+'%';
+  resizeTarget.style.height=Math.max(0.5,resizeOrigH+dh)+'%';
+  return;
+ }
  if(!dragTarget) return;
  const rect=dragTarget.parentElement.getBoundingClientRect();
  const dx=((e.clientX-dragStartX)/rect.width)*100;
@@ -630,7 +1438,7 @@ document.addEventListener('mousemove',e=>{
  dragTarget.style.left=(dragOrigLeft+dx)+'%';
  dragTarget.style.top=(dragOrigTop+dy)+'%';
 });
-document.addEventListener('mouseup',()=>{dragTarget=null});
+document.addEventListener('mouseup',()=>{dragTarget=null;resizeTarget=null});
 
 function showToast(msg){
  const t=document.getElementById('toast');
